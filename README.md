@@ -1,10 +1,12 @@
 # Epilego
 
-**The Shopify store is in [`shopify/`](shopify/README.md).** The rest of this folder is the earlier preview site.
+- **[The new site](https://athanbriggs-ui.github.io/Epilego/)**, for after pre-orders: the files in this folder. Checkout and email sign-up aren't connected.
+- **[The pre-order preview](https://athanbriggs-ui.github.io/Epilego/preorder/)**: in [`preorder/`](preorder).
+- **The Shopify store**: in [`shopify/`](shopify/README.md). Its product import copies pictures from `assets/img/` here, so keep that folder.
 
-Preview of the Epilego site: plain HTML, CSS and JavaScript.
+# The pre-order preview
 
-To see it, open `index.html` in a browser.
+Plain HTML, CSS and JavaScript. Everything below is about the files in `preorder/`.
 
 The `.html` files in this folder are generated, so don't edit them directly. Change the files below, then run `node build.js` (it only needs [Node](https://nodejs.org)).
 

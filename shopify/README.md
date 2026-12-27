@@ -4,7 +4,7 @@
 - `products.csv`: the hoodie, tee, sweats and Founding set, with sizes, prices and pictures.
 - `theme/`: the theme's files. After changing one, rebuild the zip: `cd shopify/theme && zip -r ../epilego-theme.zip .`
 
-The files in the main folder are the earlier preview site. Changes there don't reach Shopify.
+The files in `preorder/` are the earlier preview site, and the main folder is the new site for after pre-orders. Changes there don't reach Shopify.
 
 ## Set up
 
