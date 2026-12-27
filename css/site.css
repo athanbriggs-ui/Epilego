@@ -141,6 +141,7 @@ a:hover .cap strong{text-decoration:underline}
 .navy .btn{background:#fff;color:var(--navy)}.navy .btn:hover{background:var(--metal)}
 .steps li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:var(--s1) var(--s4);padding-block:22px;border-top:1px solid #4d6b96}
 .steps strong{font-size:clamp(1.75rem,3vw,2.6rem);line-height:1.05}
+.founder{padding-block:22px;border-top:1px solid #4d6b96;max-width:60ch}
 .rule{padding-top:22px;border-top:1px solid #4d6b96;font-weight:600;font-size:1.1875rem}
 
 /* questions */

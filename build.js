@@ -81,6 +81,7 @@ ${bar}
   <div id="bag-empty"><p>Your bag is empty. The Founding set is all three pieces for $${SET.price}.</p><a class="btn" href="${SET.page}">See the Founding set</a></div>
   <ul id="bag-items"></ul>
   <div id="bag-foot"><p class="total"><span>Total</span><span id="bag-total"></span></p><p id="bag-ship"></p>
+    <p id="bag-min" hidden>Pre-orders are sets of two or three pieces. Add one more to pre-order. <a href="${to('#shop')}">See the pieces</a></p>
     <button class="btn" type="button" disabled>Check out from January 2</button>
     <p class="fine">Pre-orders open January 2. Your bag stays saved on this device until then.${signup ? ' <a id="bag-email" href="#signup">Email me when they open</a>' : ''}</p></div>
 </dialog>
@@ -111,13 +112,14 @@ const when = '<p class="fine">Pre-orders run January 2 to 8. You can fill your b
 const buyBar = (name, price) => `<button class="bar" id="bar" type="button"><span>${name}, $${price}</span><strong>${name === SET.name ? 'Choose sizes' : 'Choose a size'}</strong></button>`;
 const terms = `<div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
+      <p>Pre-orders get a founder’s discount, plus a code that takes the same amount off later orders, for life.</p>
       <p>If we don’t reach our $5,100 goal, you’re refunded in full. <a href="index.html#preorder">How pre-orders work</a></p>
     </div>`;
 const others = id => `<section class="more"><h2>The rest of the set</h2><ul class="row">${PRODUCTS.filter(p => p.id !== id).map(p =>
   `<li><a href="${p.page}"><span class="panel">${img(p[p.show])}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span></a></li>`).join('')}</ul></section>`;
 
 for (const p of PRODUCTS) page(p.page, {
-  title: `${p.name} | Epilego`, desc: `${p.blurb} Cotton, $${p.price}. Built on Matthew 28:19, with the verse explained in every order.`,
+  title: `${p.name} | Epilego`, desc: `${p.blurb} ${p.fabric}, $${p.price}. Built on Matthew 28:19, with the verse explained in every order.`,
   head: productSchema(p.name, p.blurb, p[p.show].src, p.price, p.page) + '\n',
   body: `<section class="item">
   ${crumbs(p.short)}
@@ -127,8 +129,8 @@ for (const p of PRODUCTS) page(p.page, {
     <p class="price">$${p.price}</p>
     <p>${p.blurb}</p>
     <form class="buy" data-id="${p.id}" novalidate>${sizes(p)}
-      <button class="btn">Add to bag</button><p class="msg" role="status"></p>${when}</form>
-    <ul class="details">${[...p.details, '100% cotton fabric, ribbing included'].map(d => `<li>${d}</li>`).join('')}</ul>
+      <button class="btn">Add to bag</button><p class="msg" role="status"></p>${when}<p class="fine">Pre-orders are sets of two or three pieces, so add at least one more.</p></form>
+    <ul class="details">${[...p.details, p.fabric].map(d => `<li>${d}</li>`).join('')}</ul>
     ${terms}
     <p><a href="${SET.page}">Get all three for $${SET.price}</a>, $${apart - SET.price} less than buying them apart.</p>
     <p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>
@@ -151,7 +153,7 @@ page(SET.page, {
     <p>The hoodie, tee and sweats together. We’re making ${SET.count} sets.</p>
     <form class="buy" data-id="${SET.id}" novalidate>${SET_SIZES}
       <button class="btn">Add the set to bag</button><p class="msg" role="status"></p>${when}</form>
-    <ul class="details"><li>100% cotton fabric on every piece, ribbing included</li><li>Ships free</li></ul>
+    <ul class="details"><li>Terry cotton hoodie and sweats, cotton tee</li><li>Ships free</li></ul>
     ${terms}
     <p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>
   </div>

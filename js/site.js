@@ -33,6 +33,8 @@
     $('#bag-open').setAttribute('aria-label', `Open bag, ${count} ${count === 1 ? 'item' : 'items'}`);
     $('#bag-total').textContent = money(total);
     $('#bag-ship').textContent = total > FREE_SHIPPING_OVER ? 'Your order ships free.' : `Orders over ${money(FREE_SHIPPING_OVER)} ship free.`;
+    const pieces = bag.reduce((n, l) => n + l.qty * (l.id === SET.id ? PRODUCTS.length : 1), 0);
+    $('#bag-min').hidden = pieces >= MIN_PIECES;
     $('#bag-empty').hidden = count > 0;
     $('#bag-foot').hidden = !count;
     $('#bag-items').replaceChildren(...bag.map((l, i) => {

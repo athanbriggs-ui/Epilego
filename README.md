@@ -20,6 +20,8 @@ Colors aim for 60% white and light grey, 30% matte black (the clothes count), 10
 ## Before launch
 
 - Post the real ship date, measurements, shipping cost, and exchange and return terms in the questions on `src/home.html`.
+- Update the pre-order numbers once they're recalculated: `SET` in `js/products.js`, and $140, $150, 75 and $5,100 in `src/home.html` and `build.js`. Add the founder discount amount, the two-piece price, and how the lifetime code works.
+- Get new pictures: a hoodie with its drawstring, and sweats with side pockets and EPILEGO spelled right on the back.
 - Add a contact email.
 - In `build.js`, set `SITE_URL` (link previews need it for their picture) and `LAUNCHED = true` (lets search engines in).
 - Replace the mockups with photos of the samples.
