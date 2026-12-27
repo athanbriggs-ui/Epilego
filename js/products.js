@@ -1,25 +1,36 @@
-// The one place to change names, prices, sizes and copy.
+// The one place to change names, prices, sizes and product copy.
+// Run `node build.js` afterwards to rebuild the pages.
 // Each entry maps to a Shopify product: id = handle, sizes = the Size option.
 const PRODUCTS = [
   {
-    id: 'mt-2819-tee', name: 'MT 28:19 Tee', price: 35, sizes: ['S', 'M', 'L'],
-    blurb: 'Boxy black tee with the full crown and verse. Small EPILEGO on the back.',
-    front: ['assets/img/tee-front.webp', 'Black boxy tee, front: gold crown above “Go therefore and make disciples of all the nations”'],
-    back: ['assets/img/tee-back.webp', 'Black boxy tee, back: small white EPILEGO between the shoulders'],
-  },
-  {
-    id: 'mt-2819-hoodie', name: 'MT 28:19 Hoodie', price: 65, sizes: ['S', 'M', 'L'],
+    id: 'mt-2819-hoodie', page: 'hoodie.html', name: 'MT 28:19 Hoodie', short: 'Hoodie', price: 65, sizes: ['S', 'M', 'L'],
     blurb: 'Small crown on the chest. The whole verse across the back.',
-    front: ['assets/img/hoodie-front.webp', 'Black hoodie, front: small gold crown and EPILEGO on the chest'],
-    back: ['assets/img/hoodie-back.webp', 'Black hoodie, back: gold crown above “Go therefore and make disciples of all the nations”'],
+    details: ['Crown and EPILEGO small on the left chest', 'Full crown and verse across the back', 'Front pocket, ribbed cuffs and hem'],
     show: 'back',
+    front: { src: 'assets/img/hoodie-front.webp', w: 776, h: 661, alt: 'Black hoodie, front: small gold crown and EPILEGO on the chest' },
+    back: { src: 'assets/img/hoodie-back.webp', w: 730, h: 643, alt: 'Black hoodie, back: gold crown above “Go therefore and make disciples of all the nations”' },
   },
   {
-    id: 'mt-2819-sweats', name: 'MT 28:19 Sweats', price: 50, sizes: ['S', 'M', 'L'],
-    blurb: 'Wide leg, side pockets, one back pocket. Matthew 28:19 runs down the leg.',
-    front: ['assets/img/sweats-front.webp', 'Black wide-leg sweatpants, front: Matthew 28:19 in white blackletter down one leg'],
-    back: ['assets/img/sweats-back.webp', 'Black wide-leg sweatpants, back: one pocket with small EPILEGO'],
+    id: 'mt-2819-tee', page: 'tee.html', name: 'MT 28:19 Tee', short: 'Tee', price: 35, sizes: ['S', 'M', 'L'],
+    blurb: 'A boxy tee with the full crown and verse.',
+    details: ['Full crown and verse on the front', 'Small EPILEGO between the shoulders', 'Boxy fit with dropped shoulders'],
+    show: 'front',
+    front: { src: 'assets/img/tee-front.webp', w: 786, h: 644, alt: 'Black boxy tee, front: gold crown above “Go therefore and make disciples of all the nations”' },
+    back: { src: 'assets/img/tee-back.webp', w: 739, h: 643, alt: 'Black boxy tee, back: small white EPILEGO between the shoulders' },
+  },
+  {
+    id: 'mt-2819-sweats', page: 'sweats.html', name: 'MT 28:19 Sweats', short: 'Sweats', price: 50, sizes: ['S', 'M', 'L'],
+    blurb: 'Wide leg, with Matthew 28:19 running down one side.',
+    details: ['Matthew 28:19 in blackletter down one leg', 'Side pockets and one back pocket', 'Wide leg with an elastic waist'],
+    show: 'front',
+    front: { src: 'assets/img/sweats-front.webp', w: 563, h: 694, alt: 'Black wide-leg sweatpants, front: Matthew 28:19 in white blackletter down one leg' },
+    back: { src: 'assets/img/sweats-back.webp', w: 591, h: 686, alt: 'Black wide-leg sweatpants, back: one pocket with small EPILEGO' },
   },
 ];
-const SET = { id: 'mt-2819-founding-set', name: 'Founding set', price: 140 };
+const SET = { id: 'mt-2819-founding-set', page: 'founding-set.html', name: 'Founding set', price: 140, count: 75 };
 const FREE_SHIPPING_OVER = 60;
+
+// Where the email sign-up form sends addresses. Empty = not connected.
+const SIGNUP_URL = '';
+
+if (typeof module !== 'undefined') module.exports = { PRODUCTS, SET, FREE_SHIPPING_OVER };

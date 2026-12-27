@@ -3,128 +3,152 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const money = n => '$' + n;
 
-  /* ---------- shop ---------- */
-  const sizes = (p, name) => `<fieldset class="sizes"><legend>${name}</legend>${p.sizes.map(s =>
-    `<label><input type="radio" name="${name}" value="${s}"><span>${s}</span></label>`).join('')}</fieldset>`;
-
-  $('#products').innerHTML = PRODUCTS.map(p => {
-    const side = p.show || 'front';
-    return `<li class="product" data-id="${p.id}">
-      <div class="shot">
-        ${['front', 'back'].map(v => `<img src="${p[v][0]}" alt="${p[v][1]}" data-view="${v}" loading="lazy"${v === side ? '' : ' hidden'}>`).join('')}
-        <div class="views" role="group" aria-label="${p.name} view">
-          ${['front', 'back'].map(v => `<button type="button" data-show="${v}" aria-pressed="${v === side}">${v === 'front' ? 'Front' : 'Back'}</button>`).join('')}
-        </div>
-      </div>
-      <h3>${p.name}</h3><p class="price">${money(p.price)}</p>
-      <p class="blurb">${p.blurb}</p>
-      <form novalidate>${sizes(p, p.name + ' size')}
-        <button class="btn">Add to bag</button><p class="msg" role="status"></p></form>
-    </li>`;
-  }).join('');
-
-  $('#set-sizes').innerHTML = PRODUCTS.map(p => sizes(p, 'Set ' + p.name.split(' ').pop().toLowerCase() + ' size')).join('');
-
-  $$('.shot').forEach(shot => shot.addEventListener('click', e => {
-    const b = e.target.closest('[data-show]');
-    if (!b) return;
-    $$('img', shot).forEach(i => { i.hidden = i.dataset.view !== b.dataset.show; });
-    $$('[data-show]', shot).forEach(x => x.setAttribute('aria-pressed', x === b));
-  }));
-
   /* ---------- bag (kept in this browser only) ---------- */
-  const KEY = 'epilego-bag';
-  let bag = [];
-  try { const b = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(b)) bag = b; } catch {}
+  const KEY = 'epilego-bag', MAX = 10;
   const item = id => id === SET.id ? SET : PRODUCTS.find(p => p.id === id);
-  bag = bag.filter(l => l && item(l.id) && l.qty > 0);
+  const load = () => {
+    try {
+      const b = JSON.parse(localStorage.getItem(KEY));
+      return Array.isArray(b) ? b.filter(l => l && item(l.id) && typeof l.size === 'string' && Number.isInteger(l.qty) && l.qty > 0) : [];
+    } catch { return []; }
+  };
+  let bag = load();
+  const drawer = $('#bag'), note = $('#bag-note');
 
-  const drawer = $('#bag');
+  const say = (text, label, act) => {
+    note.textContent = text;
+    if (!label) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.addEventListener('click', act);
+    note.append(' ', b);
+  };
+
   const draw = () => {
     try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch {}
     const count = bag.reduce((n, l) => n + l.qty, 0);
     const total = bag.reduce((n, l) => n + l.qty * item(l.id).price, 0);
     $('#bag-count').textContent = count;
+    $('#bag-open').setAttribute('aria-label', `Open bag, ${count} ${count === 1 ? 'item' : 'items'}`);
     $('#bag-total').textContent = money(total);
-    $('#bag-ship').textContent = !count ? '' : total > FREE_SHIPPING_OVER ? 'Your order ships free.'
-      : `Orders over ${money(FREE_SHIPPING_OVER)} ship free.`;
+    $('#bag-ship').textContent = total > FREE_SHIPPING_OVER ? 'Your order ships free.' : `Orders over ${money(FREE_SHIPPING_OVER)} ship free.`;
     $('#bag-empty').hidden = count > 0;
     $('#bag-foot').hidden = !count;
-    const list = $('#bag-items');
-    list.replaceChildren(...bag.map((l, i) => {
-      const li = document.createElement('li');
-      li.innerHTML = '<div><strong></strong><span class="opt"></span></div><span class="line"></span><div class="qty"><button type="button" data-d="-1">−</button><span></span><button type="button" data-d="1">+</button></div>';
-      const name = item(l.id).name;
-      $('strong', li).textContent = name;
+    $('#bag-items').replaceChildren(...bag.map((l, i) => {
+      const li = document.createElement('li'), p = item(l.id);
+      li.innerHTML = '<div><a></a><span class="opt"></span></div><span class="line"></span><div class="qty"><button type="button" data-d="-1">−</button><span></span><button type="button" data-d="1">+</button></div><button type="button" class="remove">Remove</button>';
+      $('a', li).textContent = p.name;
+      $('a', li).href = p.page;
       $('.opt', li).textContent = l.size;
-      $('.line', li).textContent = money(item(l.id).price * l.qty);
+      $('.line', li).textContent = money(p.price * l.qty);
       $('.qty span', li).textContent = l.qty;
-      $$('button', li).forEach(b => {
-        b.dataset.i = i;
-        b.setAttribute('aria-label', (b.dataset.d > 0 ? 'Add one ' : 'Remove one ') + name);
-      });
+      const [less, more, remove] = $$('button', li);
+      less.disabled = l.qty === 1;
+      more.disabled = l.qty === MAX;
+      less.setAttribute('aria-label', 'One fewer ' + p.name);
+      more.setAttribute('aria-label', 'One more ' + p.name);
+      remove.setAttribute('aria-label', 'Remove ' + p.name);
+      li.dataset.i = i;
       return li;
     }));
+    if (!note.textContent) offerSet();
   };
-  $('#bag-items').addEventListener('click', e => {
-    const b = e.target.closest('[data-d]');
-    if (!b) return;
-    const l = bag[b.dataset.i];
-    l.qty += +b.dataset.d;
-    if (l.qty < 1) bag.splice(b.dataset.i, 1);
-    draw();
-    ($(`#bag-items [data-i="${b.dataset.i}"][data-d="${b.dataset.d}"]`) || $('#bag-close')).focus();
-  });
-  const add = (id, size) => {
+
+  // One of each piece costs more than the set, so say so.
+  const offerSet = () => {
+    const one = PRODUCTS.map(p => bag.find(l => l.id === p.id));
+    if (one.some(l => !l)) return;
+    const save = PRODUCTS.reduce((n, p) => n + p.price, 0) - SET.price;
+    say(`These three make a Founding set.`, `Switch and save ${money(save)}`, () => {
+      one.forEach(l => { l.qty--; });
+      bag = bag.filter(l => l.qty > 0);
+      note.textContent = '';
+      put(SET.id, one.map((l, i) => `${PRODUCTS[i].short} ${l.size.replace('Size ', '')}`).join(', '));
+      $('#bag-close').focus();
+    });
+  };
+
+  const put = (id, size) => {
     const l = bag.find(x => x.id === id && x.size === size);
-    l ? l.qty++ : bag.push({ id, size, qty: 1 });
+    if (l) l.qty = Math.min(MAX, l.qty + 1); else bag.push({ id, size, qty: 1 });
     draw();
-    drawer.showModal();
   };
-  $('#bag-open').addEventListener('click', () => drawer.showModal());
+
+  $('#bag-items').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const i = +b.closest('li').dataset.i, l = bag[i];
+    note.textContent = '';
+    if (b.dataset.d) {
+      l.qty = Math.min(MAX, Math.max(1, l.qty + +b.dataset.d));
+      draw();
+      const again = $(`#bag-items li:nth-child(${i + 1}) [data-d="${b.dataset.d}"]`);
+      (again.disabled ? $(`#bag-items li:nth-child(${i + 1}) [data-d="${-b.dataset.d}"]`) : again).focus();
+    } else {
+      bag.splice(i, 1);
+      say(`Removed ${item(l.id).name}.`, 'Undo', () => { bag.splice(i, 0, l); note.textContent = ''; draw(); $('#bag-close').focus(); });
+      draw();
+      $('button', note).focus();
+    }
+  });
+  $('#bag-open').addEventListener('click', () => { note.textContent = ''; bag = load(); draw(); drawer.showModal(); });
   $('#bag-close').addEventListener('click', () => drawer.close());
   drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
-
-  const picks = form => $$('.sizes', form).map(f => $('input:checked', f)?.value);
-  $$('.product form').forEach(form => form.addEventListener('submit', e => {
-    e.preventDefault();
-    const [size] = picks(form);
-    $('.msg', form).textContent = size ? '' : 'Pick a size first.';
-    if (size) add(form.closest('.product').dataset.id, 'Size ' + size);
-  }));
-  $('#set-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const [tee, hoodie, sweats] = picks(e.target);
-    const ok = tee && hoodie && sweats;
-    $('.msg', e.target).textContent = ok ? '' : 'Pick a size for all three pieces.';
-    if (ok) add(SET.id, `Tee ${tee}, hoodie ${hoodie}, sweats ${sweats}`);
-  });
-  document.addEventListener('change', e => { const m = e.target.closest('form') && $('.msg', e.target.closest('form')); if (m) m.textContent = ''; });
+  addEventListener('storage', e => { if (e.key === KEY) { bag = load(); draw(); } });
   draw();
+
+  /* ---------- choosing sizes ---------- */
+  $$('.buy').forEach(form => {
+    const msg = $('.msg', form);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const groups = $$('.sizes', form);
+      const picked = groups.map(g => $('input:checked', g)?.value);
+      const missing = groups.filter((g, i) => !picked[i]);
+      if (missing.length) {
+        const names = missing.map(g => $('legend', g).textContent.toLowerCase());
+        msg.textContent = groups.length === 1 ? 'Pick a size first.' : `Pick a size for the ${new Intl.ListFormat('en').format(names)}.`;
+        $('input', missing[0]).focus();
+        return;
+      }
+      note.textContent = '';
+      bag = load();
+      put(form.dataset.id, groups.length === 1 ? 'Size ' + picked[0] : PRODUCTS.map((p, i) => `${p.short} ${picked[i]}`).join(', '));
+      drawer.showModal();
+    });
+    form.addEventListener('change', () => { msg.textContent = ''; });
+  });
 
   /* ---------- the print, phrase by phrase ---------- */
   const notes = $$('.note'), print = $('#print');
   const light = part => {
     print.dataset.on = part;
-    $$('g[data-part]', print).forEach(g => g.classList.toggle('on', g.dataset.part.split(' ').some(p => part.split(' ').includes(p))));
+    const parts = part.split(' ');
+    $$('g[data-part]', print).forEach(g => g.classList.toggle('on', parts.includes(g.dataset.part)));
     notes.forEach(n => n.classList.toggle('on', n.dataset.for === part));
   };
   const pick = () => {
-    // the note whose middle sits closest to the reading line
-    const line = innerHeight * (innerWidth < 860 ? .72 : .5);
-    let best = notes[0], d = Infinity;
+    if (!print) return;
+    const line = innerHeight * (innerWidth < 860 ? .72 : .5); // the note nearest this height is the one being read
+    let best, d = Infinity;
     notes.forEach(n => { const r = n.getBoundingClientRect(), x = Math.abs((r.top + r.bottom) / 2 - line); if (x < d) { d = x; best = n; } });
     if (print.dataset.on !== best.dataset.for) light(best.dataset.for);
   };
 
   /* ---------- the ribbon marks your place ---------- */
-  const ribbon = $('#ribbon');
+  const ribbon = $('#ribbon'), bar = $('#bar'), setForm = $('.set .buy'), foot = $('.foot');
   let queued = false;
   const onScroll = () => {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const start = Math.min(210, innerHeight * .28);
     ribbon.style.height = start + (innerHeight * .94 - start) * Math.min(1, Math.max(0, scrollY / (max || 1))) + 'px';
+    if (bar) {
+      const f = setForm.getBoundingClientRect();
+      const show = scrollY > innerHeight * .8 && (f.bottom < 0 || f.top > innerHeight) && foot.getBoundingClientRect().top > innerHeight;
+      bar.classList.toggle('show', show);
+      bar.inert = !show;
+    }
     pick();
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
@@ -132,9 +156,23 @@
   addEventListener('resize', queue);
   onScroll();
 
-  /* ---------- sign-up: not connected until the store is live ---------- */
-  $('#signup').addEventListener('submit', e => {
+  /* ---------- email sign-up ---------- */
+  $('#signup').addEventListener('submit', async e => {
     e.preventDefault();
-    $('.msg', e.target).textContent = 'This is a preview, so sign-ups aren’t connected yet. Nothing was saved.';
+    const form = e.target, msg = $('.msg', form), email = $('#email'), btn = $('.btn', form);
+    const bad = !email.value.trim() ? 'Type your email address first.' : !email.checkValidity() ? 'That email looks incomplete. It needs an @ and a domain, like you@example.com.' : '';
+    email.toggleAttribute('aria-invalid', !!bad);
+    msg.textContent = bad;
+    if (bad) return email.focus();
+    if (!SIGNUP_URL) { msg.textContent = 'Sign-ups aren’t connected in this preview. Your email wasn’t saved.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch(SIGNUP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value.trim() }) });
+      if (!r.ok) throw 0;
+      location.href = 'thank-you.html';
+    } catch {
+      msg.textContent = 'We couldn’t add you just now. Check your connection and try again.';
+      btn.disabled = false; btn.textContent = 'Email me';
+    }
   });
 }
