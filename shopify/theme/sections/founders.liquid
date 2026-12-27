@@ -17,6 +17,7 @@
 {%- if customer.tags contains 'founder-for-life' -%}
   <h1>You’re a founder</h1>
   <p class="lede">Your founder discount is tied to {{ customer.email }}, for life. Use that email whenever you order.</p>
+  <p>You’ll also earn double points on every order once our rewards program starts.</p>
   <a class="btn" href="{{ routes.root_url }}#shop">See the shop</a>
 {%- elsif settings.founder_signups == false -%}
   <h1>Founder accounts are closed</h1>
@@ -31,11 +32,11 @@
 {%- elsif customer and customer.orders_count > 0 -%}
   <h1>You’re in</h1>
   <p class="lede">You’ve pre-ordered and your founder account is made. There’s nothing left to do.</p>
-  <p>Your founder discount is tied to {{ customer.email }}. We’ll turn it on for later orders after pre-orders close on {{ settings.close_date }}, and email you when it’s ready.</p>
+  <p>Your founder discount is tied to {{ customer.email }}. We’ll turn it on for later orders after pre-orders close on {{ settings.close_date }}, and email you when it’s ready. You’ll also earn double points once our rewards program starts.</p>
   <a class="btn" href="{{ routes.account_url }}">See your order</a>
 {%- elsif customer -%}
   <h1>Your account is made. Now pre-order.</h1>
-  <p class="lede">Order by {{ settings.close_date }} with {{ customer.email }}, and you keep your founder discount for life.</p>
+  <p class="lede">Order by {{ settings.close_date }} with {{ customer.email }}, and you keep your founder discount for life. You’ll also earn double points once our rewards program starts.</p>
   <p>{% render 'when' %}</p>
   <a class="btn" href="{{ shop_url }}">Choose your sizes</a>
 {%- else -%}
@@ -44,7 +45,8 @@
   <ol class="todo">
     <li><strong>Sign in with the same email</strong><span>Use the one you gave us for the founder code. We’ll send a sign-in code to that inbox, so nobody else can use your account.</span></li>
     <li><strong>Pre-order with that email</strong><span>Pre-orders run {{ settings.open_date }} to {{ settings.close_date }}. You can do this before or after you make your account.</span></li>
-    <li><strong>Keep your discount</strong><span>Do both by {{ settings.close_date }} and your founder discount stays on your account for life. After that, founder accounts close.</span></li>
+    <li><strong>Keep your discount</strong><span>Do both by {{ settings.close_date }}, when founder accounts close, and your founder discount stays on your account for life.</span></li>
+    <li><strong>Earn double points</strong><span>Once our rewards program starts, founders earn twice the points on every order.</span></li>
   </ol>
   <a class="btn" href="{{ sign_in }}" rel="nofollow">Make my founder account</a>
 {%- endif -%}
@@ -64,7 +66,7 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "It keeps your founder discount for life. Only people who pre-order the first drop can have one."
+      "default": "It keeps your founder discount for life and earns you double rewards points. Only people who pre-order the first drop can have one."
     }
   ]
 }
