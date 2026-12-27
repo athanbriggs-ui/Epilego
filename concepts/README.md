@@ -1,8 +1,32 @@
-# After pre-orders: three ideas for the Epilego site
+# After pre-orders: ideas for the Epilego site
 
 These are designs only. The live pre-order site hasn't changed.
 
-**My pick is concept 2, with the road from concept 1 as the MT 28:19 drop page.** Concept 2 has the strongest idea: the visitor becomes part of the picture. It comes straight from what your name means, and it works with the photos you already have. The road then gives each drop its own look.
+## By name, with the ribbon (the current direction)
+
+![A recording of the page: the ribbon winds through the big name, loops beside a verse, passes behind the clothes and ends as a bookmark between two pages](screens/4-by-name-ribbon.gif)
+
+The hoodie at the top is gone. A navy ribbon comes in, winds through your name, and follows you down the whole page:
+
+1. It threads through the letters of the name, in front of some and behind others.
+2. It loops beside "You did not choose Me, but I chose you."
+3. It slips behind the metal E.
+4. It weaves between the clothes in the shop.
+5. It ends as the bookmark on your testimony page, with your name on it.
+
+Type a name and the ribbon winds through that instead:
+
+![The page with the name Christopher typed in and the ribbon wound through it](screens/4-by-name-ribbon-typed.jpg)
+
+**The site is about Epilego, not one verse.** Being called by name, being chosen and telling your story carry the page. MT 28:19 appears only in the shop, as the first drop. For the next drop, you change that section and leave the rest.
+
+[The top](screens/4-by-name-ribbon.jpg) · [The verse](screens/4-by-name-ribbon-verse.jpg) · [Your story](screens/4-by-name-ribbon-story.jpg) · [On a phone](screens/4-by-name-ribbon-phone.jpg)
+
+To try it, follow "Try them yourself" below and open `4-by-name-ribbon.html`. The recording is choppier than the real page.
+
+# The first three ideas
+
+Ideas 1 and 3 are built around Matthew 28, so they'd work as pages for that one drop, not as the main site.
 
 ## 1. The road
 
@@ -47,7 +71,7 @@ The site is an open Bible. Scripture is on the left, and the blank page on the r
 
 [See the whole page](screens/3-the-open-page-full.jpg) · [The ribbon menu](screens/3-the-open-page-menu.jpg) · [On a phone](screens/3-the-open-page-phone.jpg)
 
-## What all three keep from the first site
+## What they all keep from the first site
 
 The navy, black and linen, the stacked logo, the ribbon, 60/30/10 color, scripture explained, buttons that bounce, menu links that glide, and a bag that opens out of the basket.
 
@@ -57,7 +81,7 @@ GitHub shows code instead of the page, so download them first:
 
 1. On this branch, press the green **Code** button, then **Download ZIP**.
 2. Unzip it and open the `concepts` folder.
-3. Double-click `1-the-road.html`, `2-by-name.html` or `3-the-open-page.html`.
+3. Double-click `4-by-name-ribbon.html`, or any of the other three.
 
 Checkout and email sign-up aren't connected.
 
