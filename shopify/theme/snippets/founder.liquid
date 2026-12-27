@@ -1,4 +1,4 @@
-<dialog id="founder" aria-labelledby="founder-title"{% unless settings.founder_auto and template.name != 'cart' and template.name != '404' %} data-quiet="1"{% endunless %}>
+<dialog id="founder" aria-labelledby="founder-title"{% unless settings.founder_auto and template.name != 'cart' and template.name != '404' and template.suffix != 'founders' %} data-quiet="1"{% endunless %}>
   <button id="founder-close" type="button">Close</button>
   <div class="founder-text">
     <h2 id="founder-title" tabindex="-1">Get the founder code</h2>
