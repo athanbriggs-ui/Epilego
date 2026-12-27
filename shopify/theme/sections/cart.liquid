@@ -1,0 +1,41 @@
+<section class="plain">
+  <h1>Your bag</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="lede">Your bag is empty.</p><a class="btn" href="{{ routes.root_url }}#shop">See the set</a>
+  {%- else -%}
+  {%- liquid
+    assign pieces = 0
+    for item in cart.items
+      if item.product.handle == 'mt-2819-founding-set'
+        assign n = item.quantity | times: 3
+      else
+        assign n = item.quantity
+      endif
+      assign pieces = pieces | plus: n
+    endfor
+  -%}
+  <form class="basket" action="{{ routes.cart_url }}" method="post">
+    <ul>
+    {%- for item in cart.items -%}
+      <li><div><a href="{{ item.url }}">{{ item.product.title }}</a>{% unless item.product.has_only_default_variant %}<span class="opt">{% for o in item.options_with_values %}{{ o.name }} {{ o.value }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{% endunless %}</div>
+      <label><span class="sr">How many {{ item.product.title | escape }}</span><input type="number" name="updates[]" min="0" value="{{ item.quantity }}" inputmode="numeric"></label>
+      <span class="line">{{ item.final_line_price | money_without_trailing_zeros }}</span></li>
+    {%- endfor -%}
+    </ul>
+    <p class="total"><span>Total</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></p>
+    {%- if pieces < settings.min_pieces -%}<p>Pre-orders are sets of two or three pieces. Add one more to pre-order. <a href="{{ routes.root_url }}#shop">See the pieces</a></p>{%- endif -%}
+    <p class="fine">{% if settings.preorders_open %}Discount codes, shipping and tax are added at checkout.{% else %}{% render 'when' %}{% endif %}</p>
+    <div class="basket-go">
+      {%- if settings.preorders_open and pieces >= settings.min_pieces -%}<button class="btn" name="checkout">Check out</button>{%- endif -%}
+      <button class="btn quiet" name="update">Update bag</button>
+    </div>
+  </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Bag page",
+  "settings": []
+}
+{% endschema %}

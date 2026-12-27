@@ -1,0 +1,63 @@
+{%- liquid
+  assign set = all_products['mt-2819-founding-set']
+  assign handles = 'mt-2819-hoodie,mt-2819-tee,mt-2819-sweats' | split: ','
+  assign apart = 0
+  for handle in handles
+    assign apart = apart | plus: all_products[handle].price
+  endfor
+-%}
+<section id="shop">
+  <h2>{{ section.settings.heading }}</h2>
+  <p class="lede">{{ section.settings.text }}</p>
+  {%- if set.id -%}
+  <div class="set">
+    <div class="set-pic">
+      {% render 'photo', product: all_products['mt-2819-hoodie'], side: 'front', fallback: 'hoodie-front', alt: 'Hoodie, front', sizes: '(max-width: 860px) 45vw, 28vw' %}
+      {% render 'photo', product: all_products['mt-2819-tee'], side: 'front', fallback: 'tee-front', alt: 'Tee, front', sizes: '(max-width: 860px) 45vw, 28vw' %}
+      {% render 'photo', product: all_products['mt-2819-sweats'], side: 'front', fallback: 'sweats-front', alt: 'Sweats, front', sizes: '(max-width: 860px) 45vw, 28vw' %}
+    </div>
+    <div class="set-info" id="set">
+      <h3><a href="{{ set.url }}">{{ set.title }}</a></h3>
+      <p class="price">{{ set.price | money_without_trailing_zeros }}{% if apart > set.price %} <s><span class="sr">Bought apart: </span>{{ apart | money_without_trailing_zeros }}</s>{% endif %}</p>
+      <p>Tee, hoodie and sweats together. We’re making {{ settings.set_count }} sets.</p>
+      {% render 'buy-form', product: set, button: 'Add the set to bag', home: true %}
+    </div>
+  </div>
+  {%- elsif request.design_mode -%}
+  <p class="lede"><strong>No products yet.</strong> Import products.csv under Products, and make sure all four are Active.</p>
+  {%- endif -%}
+  <h3 class="or">{{ section.settings.pieces_heading }}</h3>
+  <ul class="pieces">
+    {%- for handle in handles -%}{%- assign p = all_products[handle] -%}
+      {%- if p.id -%}{% render 'piece', product: p, large: forloop.first, blurb: true %}{%- endif -%}
+    {%- endfor -%}
+  </ul>
+  {%- if settings.mockups -%}<p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>{%- endif -%}
+</section>
+{%- if set.id -%}<a class="bar" id="bar" href="#set-sizes"><span>{{ set.title }}, {{ set.price | money_without_trailing_zeros }}</span><strong>Choose sizes</strong></a>{%- endif -%}
+
+{% schema %}
+{
+  "name": "Shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The MT 28:19 set"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Three black pieces built on one verse. The hoodie and sweats are terry cotton, and the tee is cotton."
+    },
+    {
+      "type": "text",
+      "id": "pieces_heading",
+      "label": "Heading above the pieces",
+      "default": "Or pick any two"
+    }
+  ]
+}
+{% endschema %}

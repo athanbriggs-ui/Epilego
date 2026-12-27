@@ -1,0 +1,10 @@
+{%- form 'customer', id: 'signup', novalidate: 'novalidate' -%}
+  {%- if form.posted_successfully? -%}
+    <p role="status">You’re on the list. We’ll email you{% unless settings.preorders_open %} when pre-orders open {{ settings.open_date }}{% endunless %}.</p>
+  {%- else -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <label for="email">{% if settings.preorders_open %}Get an email about new drops{% else %}Get an email when pre-orders open{% endif %}</label>
+    <div class="field"><input id="email" name="contact[email]" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-msg" value="{{ form.email | escape }}"><button class="btn">Email me</button></div>
+    <p class="msg" id="email-msg" role="status">{% if form.errors %}We couldn’t add that address. Check it and try again.{% endif %}</p>
+  {%- endif -%}
+{%- endform -%}

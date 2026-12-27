@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "shop": {
+      "type": "shop"
+    },
+    "verse": {
+      "type": "verse"
+    },
+    "passage": {
+      "type": "passage"
+    },
+    "pack": {
+      "type": "pack"
+    },
+    "name": {
+      "type": "name"
+    },
+    "preorder": {
+      "type": "preorder"
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "When will it ship?",
+            "answer": "<p>We’ll post a ship date here before pre-orders open. If it ever changes, we’ll email you the new date and you can cancel for a full refund.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I pre-order one piece?",
+            "answer": "<p>Pre-orders are sets of two or three pieces. Mix any two, or take all three.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What does shipping cost?",
+            "answer": "<p>Orders over $60 ship free. The price for smaller orders, and where we ship, will be posted here before pre-orders open.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How do they fit?",
+            "answer": "<p>The tee is boxy with dropped shoulders, and the sweats are wide in the leg. Measurements for every size will be posted here before pre-orders open.</p>",
+            "fit": true
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What if it doesn’t fit?",
+            "answer": "<p>We’re still settling how exchanges and returns work. The terms will be posted here before pre-orders open, so you can read them before you pay.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "What sizes are there?",
+            "answer": "<p>S, M and L for this first drop. What people ask for will decide the sizes in the next one.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What is it made of?",
+            "answer": "<p>The hoodie and sweats are terry cotton. The tee is cotton.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "heading": "Before you order"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "shop",
+    "verse",
+    "passage",
+    "pack",
+    "name",
+    "preorder",
+    "faq"
+  ]
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Epilego",
+    "theme_version": "1.0.0",
+    "theme_author": "Epilego",
+    "theme_documentation_url": "https://github.com/athanbriggs-ui/Epilego",
+    "theme_support_url": "https://github.com/athanbriggs-ui/Epilego/issues"
+  },
+  {
+    "name": "Pre-orders",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "preorders_open",
+        "label": "Pre-orders are open",
+        "info": "Turns on the checkout button. Leave it off until opening day.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "open_date",
+        "label": "Opens",
+        "default": "January 2"
+      },
+      {
+        "type": "text",
+        "id": "close_date",
+        "label": "Closes",
+        "default": "January 8"
+      },
+      {
+        "type": "text",
+        "id": "goal",
+        "label": "Goal",
+        "default": "$5,100"
+      },
+      {
+        "type": "number",
+        "id": "set_count",
+        "label": "Founding sets being made",
+        "default": 75
+      },
+      {
+        "type": "range",
+        "id": "min_pieces",
+        "label": "Fewest pieces per order",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_over",
+        "label": "Free shipping over",
+        "info": "Only changes the words. Set the real rate in Settings, Shipping and delivery.",
+        "default": 60
+      }
+    ]
+  },
+  {
+    "name": "Founder code",
+    "settings": [
+      {
+        "type": "text",
+        "id": "founder_code",
+        "label": "Code",
+        "default": "FOUNDERS",
+        "info": "Must match a discount code you create under Discounts. Leave it empty to hide the pop-up."
+      },
+      {
+        "type": "checkbox",
+        "id": "founder_auto",
+        "label": "Open the pop-up when someone arrives",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Pictures",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "mockups",
+        "label": "Say the pictures are mockups",
+        "default": true
+      }
+    ]
+  }
+]

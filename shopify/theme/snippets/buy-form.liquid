@@ -1,0 +1,31 @@
+{%- doc -%}
+  Size buttons and the add button.
+  @param {product} product
+  @param {string} button
+  @param {boolean} [home] - true on the home page
+{%- enddoc -%}
+{%- liquid
+  assign single = false
+  if product.options.size == 1
+    assign single = true
+  endif
+-%}
+<form class="buy" data-id="{{ product.handle }}" action="{{ routes.cart_add_url }}" method="post" novalidate>
+  <script type="application/json">{% render 'variants', product: product %}</script>
+  <div{% if home %} id="set-sizes"{% endif %}>
+  {%- unless product.has_only_default_variant -%}
+    {%- for option in product.options_with_values -%}
+      <fieldset class="sizes"><legend{% if single %} class="alone"{% endif %}>{{ option.name }}</legend>
+      {%- for value in option.values -%}
+        <label><input type="radio" name="{{ product.handle }}-{{ option.position }}" value="{{ value | escape }}"{% if single and value.available == false %} disabled{% endif %}><span>{{ value }}</span></label>
+      {%- endfor -%}
+      <em class="need" hidden>Pick a size</em></fieldset>
+    {%- endfor -%}
+  {%- endunless -%}
+  </div>
+  <noscript><label>Sizes <select name="id">{% for v in product.variants %}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}</option>{% endfor %}</select></label></noscript>
+  {%- if product.available -%}<button class="btn">{{ button }}</button>{%- else -%}<button class="btn" type="button" aria-disabled="true">Sold out</button>{%- endif -%}
+  <p class="msg" role="status"></p>
+  <p class="fine">{% render 'when' %}{% unless home %} <a href="{{ routes.root_url }}#fit">Sizes and fit</a>{% endunless %}</p>
+  {%- if single and settings.min_pieces > 1 -%}<p class="fine">Pre-orders are sets of two or three pieces, so add at least one more.</p>{%- endif -%}
+</form>

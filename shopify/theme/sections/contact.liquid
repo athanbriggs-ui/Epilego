@@ -1,0 +1,16 @@
+<section class="plain"><h1>{{ page.title }}</h1><div class="rte" style="margin-top:24px">{{ page.content }}</div>
+{%- form 'contact', class: 'stack' -%}
+  {%- if form.posted_successfully? -%}<p role="status">Your message is sent. We’ll reply by email.</p>{%- else -%}
+  {%- if form.errors -%}<p class="msg" role="alert">That didn’t send. Check your email address and try again.</p>{%- endif -%}
+  <label for="c-name">Name</label><input id="c-name" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}">
+  <label for="c-email">Email</label><input id="c-email" name="contact[email]" type="email" autocomplete="email" required value="{{ form.email | escape }}">
+  <label for="c-body">Message</label><textarea id="c-body" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea>
+  <button class="btn">Send</button>{%- endif -%}
+{%- endform -%}</section>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "settings": []
+}
+{% endschema %}

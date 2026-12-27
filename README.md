@@ -1,5 +1,7 @@
 # Epilego
 
+**The Shopify store is in [`shopify/`](shopify/README.md).** The rest of this folder is the earlier preview site.
+
 Preview of the Epilego site: plain HTML, CSS and JavaScript.
 
 To see it, open `index.html` in a browser.

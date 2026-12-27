@@ -1,0 +1,117 @@
+<section id="verse" class="dark">
+  <h2>{{ section.settings.heading }}</h2>
+  <p class="lede">{{ section.settings.text }}</p>
+  <div class="read">
+    <div class="stick">
+      <svg id="print" viewBox="20 20 1500 1400" role="img" aria-label="The print: a gold crown, then “Go therefore and make disciples of all the nations, baptizing them in the name of the Father, Son, and Holy Spirit. Matthew 28:19”">
+{% render 'print' %}</svg>
+    </div>
+    <div class="notes">
+      <div class="note" data-for="crown"><h3>{{ section.settings.crown_h }}</h3><p>{{ section.settings.crown_p }}</p></div>
+      <div class="note" data-for="go therefore"><h3>{{ section.settings.go_therefore_h }}</h3><p>{{ section.settings.go_therefore_p }}</p></div>
+      <div class="note" data-for="make"><h3>{{ section.settings.make_h }}</h3><p>{{ section.settings.make_p }}</p></div>
+      <div class="note" data-for="nations"><h3>{{ section.settings.nations_h }}</h3><p>{{ section.settings.nations_p }}</p></div>
+      <div class="note" data-for="baptizing"><h3>{{ section.settings.baptizing_h }}</h3><p>{{ section.settings.baptizing_p }}</p></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "What the print says",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What the print says"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Someone is going to ask about it. Here’s what each part means, so you have an answer."
+    },
+    {
+      "type": "header",
+      "content": "The crown"
+    },
+    {
+      "type": "text",
+      "id": "crown_h",
+      "label": "Heading",
+      "default": "The crown"
+    },
+    {
+      "type": "textarea",
+      "id": "crown_p",
+      "label": "Explanation",
+      "default": "One verse earlier, Jesus says all authority in heaven and on earth has been given to Him. The crown goes on top because that comes first. He’s King before He sends anyone."
+    },
+    {
+      "type": "header",
+      "content": "Go therefore"
+    },
+    {
+      "type": "text",
+      "id": "go_therefore_h",
+      "label": "Heading",
+      "default": "Go therefore"
+    },
+    {
+      "type": "textarea",
+      "id": "go_therefore_p",
+      "label": "Explanation",
+      "default": "“Therefore” points back to the crown. You don’t go because you’re confident or because you know enough. You go because He has the authority."
+    },
+    {
+      "type": "header",
+      "content": "And make disciples"
+    },
+    {
+      "type": "text",
+      "id": "make_h",
+      "label": "Heading",
+      "default": "And make disciples"
+    },
+    {
+      "type": "textarea",
+      "id": "make_p",
+      "label": "Explanation",
+      "default": "In the original Greek, this is the main command, and the rest of the sentence hangs on it. A disciple is a learner who follows. That takes time with someone, more than one conversation."
+    },
+    {
+      "type": "header",
+      "content": "Of all the nations"
+    },
+    {
+      "type": "text",
+      "id": "nations_h",
+      "label": "Heading",
+      "default": "Of all the nations"
+    },
+    {
+      "type": "textarea",
+      "id": "nations_p",
+      "label": "Explanation",
+      "default": "Every people, with nobody left off the list. That covers the other side of the world and the person who sits next to you."
+    },
+    {
+      "type": "header",
+      "content": "Baptizing them in the name"
+    },
+    {
+      "type": "text",
+      "id": "baptizing_h",
+      "label": "Heading",
+      "default": "Baptizing them in the name"
+    },
+    {
+      "type": "textarea",
+      "id": "baptizing_p",
+      "label": "Explanation",
+      "default": "“Name” is singular. Father, Son and Holy Spirit, one name. Baptism marks a new disciple as belonging to that name."
+    }
+  ]
+}
+{% endschema %}

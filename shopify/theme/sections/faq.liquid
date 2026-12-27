@@ -1,0 +1,48 @@
+<section class="faq" id="questions">
+  <h2>{{ section.settings.heading }}</h2>
+  <dl>
+    {%- for block in section.blocks -%}
+    <div{% if block.settings.fit %} id="fit"{% endif %} {{ block.shopify_attributes }}><dt>{{ block.settings.question }}</dt><dd>{{ block.settings.answer }}</dd></div>
+    {%- endfor -%}
+  </dl>
+</section>
+
+{% schema %}
+{
+  "name": "Questions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Before you order"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your answer.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "fit",
+          "label": "“Sizes and fit” links go here",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

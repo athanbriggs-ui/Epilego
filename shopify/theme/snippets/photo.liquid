@@ -1,0 +1,35 @@
+{%- doc -%}
+  A product photo from Shopify, chosen by the word "front:" or "back:" in its alt text.
+  Until the product has photos, the picture that ships with the theme shows instead.
+  @param {product} product
+  @param {string} side - front or back
+  @param {string} fallback - theme file, without .webp
+  @param {string} [alt] - used with the fallback picture
+  @param {string} [sizes]
+  @param {boolean} [eager]
+{%- enddoc -%}
+{%- liquid
+  assign needle = side | append: ':'
+  assign photo = nil
+  for image in product.images
+    assign words = image.alt | downcase
+    if words contains needle
+      assign photo = image
+      break
+    endif
+  endfor
+  if photo == nil and product.featured_image and side != 'back'
+    assign photo = product.featured_image
+  endif
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign sizes = sizes | default: '(max-width: 860px) 90vw, 45vw'
+-%}
+{%- if photo -%}
+  {{ photo | image_url: width: 2000 | image_tag: loading: loading, widths: '400,700,1000,1500,2000', sizes: sizes }}
+{%- else -%}
+  {%- assign file = fallback | append: '.webp' -%}
+  <img src="{{ file | asset_url }}" width="760" height="650" alt="{{ alt | escape }}" loading="{{ loading }}">
+{%- endif -%}

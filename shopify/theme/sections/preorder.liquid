@@ -1,0 +1,44 @@
+<section id="preorder" class="navy pre">
+  <div>
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="lede">{{ section.settings.text }}</p>
+  </div>
+  <div>
+    <ol class="steps">
+      <li><strong>{{ settings.open_date }}</strong><span>Pre-orders open. Order all three pieces, or any two.</span></li>
+      <li><strong>{{ settings.close_date }}</strong><span>Pre-orders close. Reaching {{ settings.goal }} pays our manufacturer to make the drop, and every order counts toward it.</span></li>
+    </ol>
+    <p class="founder">{{ section.settings.founder }}</p>
+    <p class="rule">If we don’t reach {{ settings.goal }} by {{ settings.close_date }}, every order is refunded in full.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pre-orders",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You order first, then we make it"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Epilego is owned by its founders, with no outside investors. Pre-orders pay for the first run."
+    },
+    {
+      "type": "textarea",
+      "id": "founder",
+      "label": "Founder discount",
+      "default": "Everyone who pre-orders gets a founder’s discount, and a code that takes the same amount off later orders, for life. It works together with our other discount codes. We’ll post the amount here before pre-orders open."
+    },
+    {
+      "type": "paragraph",
+      "content": "Dates and the goal are in Theme settings, under Pre-orders."
+    }
+  ]
+}
+{% endschema %}

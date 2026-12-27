@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "lost": {
+      "type": "lost"
+    }
+  },
+  "order": [
+    "lost"
+  ]
+}

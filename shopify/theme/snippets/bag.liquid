@@ -1,0 +1,17 @@
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-top"><h2 id="bag-title">Your bag</h2><button id="bag-close" type="button">Close</button></div>
+  <p id="bag-note" role="status"></p>
+  {%- assign set = all_products['mt-2819-founding-set'] -%}
+  <div id="bag-empty"{% if cart.item_count > 0 %} hidden{% endif %}><p>Your bag is empty.{% if set.id %} The Founding set is all three pieces for {{ set.price | money_without_trailing_zeros }}.{% endif %}</p>{% if set.id %}<a class="btn" href="{{ set.url }}">See the Founding set</a>{% endif %}</div>
+  <ul id="bag-items"></ul>
+  <div id="bag-foot" hidden><p class="total"><span>Total</span><span id="bag-total"></span></p><p id="bag-ship"></p>
+    <p id="bag-min" hidden>Pre-orders are sets of two or three pieces. Add one more to pre-order. <a href="{{ routes.root_url }}#shop">See the pieces</a></p>
+    {%- if settings.preorders_open -%}
+      <form action="{{ routes.cart_url }}" method="post"><button class="btn" id="bag-go" name="checkout">Check out</button></form>
+      <p class="fine">Discount codes, shipping and tax are added at checkout.</p>
+    {%- else -%}
+      <button class="btn" type="button" aria-disabled="true" aria-describedby="bag-when">Check out from {{ settings.open_date }}</button>
+      <p class="fine" id="bag-when">Pre-orders open {{ settings.open_date }}. Your bag stays saved on this device until then. <a id="bag-email" href="#signup">Email me when they open</a></p>
+    {%- endif -%}
+  </div>
+</dialog>

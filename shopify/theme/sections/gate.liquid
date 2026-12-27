@@ -1,0 +1,26 @@
+<section class="dark gate">
+  <span class="logo">{% render 'mark', dark: true %}<span>EPILEGO</span></span>
+  <h1>{{ section.settings.heading }}</h1>
+  <p>Pre-orders open {{ settings.open_date }}.</p>
+  {% render 'signup' %}
+  <details{% if request.design_mode %} open{% endif %}><summary>Enter with a password</summary>
+  {%- form 'storefront_password', class: 'stack' -%}
+    <label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password">
+    {%- if form.errors -%}<p role="alert">That password isn’t right. Try again.</p>{%- endif -%}
+    <button class="btn">Enter</button>
+  {%- endform -%}</details>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clothes with meaning"
+    }
+  ]
+}
+{% endschema %}

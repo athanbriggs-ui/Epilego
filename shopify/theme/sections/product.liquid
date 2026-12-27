@@ -1,0 +1,71 @@
+{%- liquid
+  assign handles = 'mt-2819-hoodie,mt-2819-tee,mt-2819-sweats' | split: ','
+  assign set = all_products['mt-2819-founding-set']
+  assign is_set = false
+  if product.handle == 'mt-2819-founding-set'
+    assign is_set = true
+  endif
+  assign apart = 0
+  for handle in handles
+    assign apart = apart | plus: all_products[handle].price
+  endfor
+  assign short = product.title | remove: 'MT 28:19 '
+  assign parts = product.description | split: '<ul'
+-%}
+<section class="item">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Home</a></li><li><a href="{{ routes.root_url }}#shop">MT 28:19 set</a></li><li aria-current="page">{{ short }}</li></ol></nav>
+  <div class="pics" tabindex="0" role="group" aria-label="Pictures">
+  {%- if is_set -%}
+    {%- for handle in handles -%}{%- assign p = all_products[handle] -%}
+      {%- if p.id -%}<figure class="panel">{% render 'photo', product: p, side: 'front', fallback: 'hoodie-front', alt: p.title, eager: forloop.first %}<figcaption><a href="{{ p.url }}">{{ p.title | remove: 'MT 28:19 ' }}</a></figcaption></figure>{%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for image in product.images -%}
+      {%- liquid
+        assign loading = 'lazy'
+        assign words = image.alt | downcase
+        assign label = 'Picture ' | append: forloop.index
+        if forloop.first
+          assign loading = 'eager'
+        endif
+        if words contains 'back:'
+          assign label = 'Back'
+        elsif words contains 'front:'
+          assign label = 'Front'
+        endif
+      -%}
+      <figure class="panel">{{ image | image_url: width: 2000 | image_tag: loading: loading, widths: '400,700,1000,1500,2000', sizes: '(max-width: 860px) 90vw, 50vw' }}<figcaption>{{ label }}</figcaption></figure>
+    {%- endfor -%}
+  {%- endif -%}
+  </div>
+  <div class="info">
+    <h1>{{ product.title }}</h1>
+    <p class="price">{{ product.price | money_without_trailing_zeros }}{% if is_set and apart > product.price %} <s><span class="sr">Bought apart: </span>{{ apart | money_without_trailing_zeros }}</s>{% endif %}</p>
+    {{ parts.first }}
+    {%- if is_set -%}<p>We’re making {{ settings.set_count }} sets.</p>{%- assign button = 'Add the set to bag' -%}{%- else -%}{%- assign button = 'Add to bag' -%}{%- endif -%}
+    {% render 'buy-form', product: product, button: button %}
+    {%- if parts.size > 1 -%}{{ parts | slice: 1, 9 | join: '<ul' | prepend: '<ul class="details"' }}{%- endif -%}
+    <div class="terms">
+      <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
+      <p>Pre-orders get a founder’s discount, plus a code that takes the same amount off later orders, for life.</p>
+      <p>If we don’t reach our {{ settings.goal }} goal, you’re refunded in full. <a href="{{ routes.root_url }}#preorder">How pre-orders work</a></p>
+    </div>
+    {%- if set.id and is_set == false and apart > set.price -%}<p><a href="{{ set.url }}">Get all three for {{ set.price | money_without_trailing_zeros }}</a>, {{ apart | minus: set.price | money_without_trailing_zeros }} less than buying them apart.</p>{%- endif -%}
+    {%- if settings.mockups -%}<p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>{%- endif -%}
+  </div>
+</section>
+<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">{% if is_set %}All three pieces come{% else %}This design comes{% endif %} from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="{{ routes.root_url }}#verse">Read the verse</a></section>
+{%- unless is_set -%}
+<section class="more"><h2>The rest of the set</h2><ul class="row">
+  {%- for handle in handles -%}{%- if handle != product.handle -%}{%- assign p = all_products[handle] -%}{%- if p.id -%}{% render 'piece', product: p %}{%- endif -%}{%- endif -%}{%- endfor -%}
+</ul></section>
+{%- endunless -%}
+{%- if product.available -%}<button class="bar" id="bar" type="button"><span>{{ short }}, {{ product.price | money_without_trailing_zeros }}</span><strong>{% if is_set %}Choose sizes{% else %}Choose a size{% endif %}</strong></button>{%- endif -%}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": []
+}
+{% endschema %}

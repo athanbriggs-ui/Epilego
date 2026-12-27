@@ -1,0 +1,39 @@
+<section class="hero" id="top">
+  <div class="stage">
+    <p class="giant" aria-hidden="true">28<i>:</i>19</p>
+    {% render 'photo', product: all_products['mt-2819-hoodie'], side: 'back', fallback: 'hoodie-back', alt: 'Back of the black MT 28:19 hoodie', sizes: '(max-width: 860px) 90vw, 45vw', eager: true %}
+  </div>
+  <div class="say">
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="lede">{{ section.settings.text }}</p>
+    <a class="btn" href="#set">{{ section.settings.button }}</a>
+  </div>
+  {%- assign set = all_products['mt-2819-founding-set'] -%}
+  <p class="specs"><span>{{ settings.set_count }} Founding sets{% if set.id %}, {{ set.price | money_without_trailing_zeros }} each{% endif %}</span><span>Pre-orders {{ settings.open_date }} to {{ settings.close_date }}</span></p>
+</section>
+
+{% schema %}
+{
+  "name": "Opening screen",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clothes with meaning"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Anyone can print a phrase. We print scripture, explain it, and leave room for your story."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Shop the MT 28:19 set"
+    }
+  ]
+}
+{% endschema %}

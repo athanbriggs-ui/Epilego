@@ -1,0 +1,32 @@
+<section class="pack">
+  <div>
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="lede">It’s a one-page exegesis, which means a close reading of the passage. The back is lined, with room to write your testimony.</p>
+    <p class="lede">Talking about your faith can feel awkward. It’s easier when you’ve already written it down.</p>
+  </div>
+  <div>
+    <div class="sheets">
+      <div class="sheet"><i aria-hidden="true"></i><h3>Matthew 28:19</h3>
+        <p class="v">Therefore go and make disciples of all nations…</p>
+        <p><b>Therefore.</b> It points back to verse 18, where Jesus says all authority has been given to Him.</p>
+        <p><b>Make disciples.</b> This is the main command, and the rest of the sentence hangs on it.</p>
+        <p><b>All nations.</b> Every people, with nobody left off the list.</p></div>
+      <div class="sheet"><h3>My testimony</h3><div class="lines"></div></div>
+    </div>
+    <p class="fine">Mockup of the front and back. The final wording may change.</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Explained page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Every order comes with the verse explained"
+    }
+  ]
+}
+{% endschema %}

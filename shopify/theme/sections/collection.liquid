@@ -1,0 +1,15 @@
+<section class="plain">
+  <h1>{{ collection.title }}</h1>
+  {{ collection.description }}
+  {% paginate collection.products by 24 %}
+  <ul class="row">{% for product in collection.products %}{% render 'piece', product: product %}{% else %}<li>Nothing here yet.</li>{% endfor %}</ul>
+  {{ paginate | default_pagination }}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": []
+}
+{% endschema %}
