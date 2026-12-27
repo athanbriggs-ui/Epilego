@@ -27,7 +27,7 @@ const router = `{
     scrollTo({ top: 0, behavior: 'instant' });
     const h1 = document.querySelector('h1');
     h1.tabIndex = -1;
-    h1.focus({ preventScroll: true });
+    if (!document.querySelector('dialog[open]')) h1.focus({ preventScroll: true });
   };
   const route = () => {
     const before = now, was = { ...places };
@@ -43,6 +43,7 @@ const router = `{
     moving = true; setTimeout(() => { moving = false; }, 100);
     const m = parse(href), to = m[2] || (m[1] === 'index' ? 'top' : m[1]);
     document.getElementById('bag')?.close();
+    document.getElementById('founder')?.close();
     if (location.hash === '#' + to) { route(); if (!m[2]) scrollTo({ top: 0, behavior: 'instant' }); }
     else { location.hash = to; route(); }
   };

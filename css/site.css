@@ -283,3 +283,25 @@ html.arriving,html.covering{scroll-behavior:auto}
 @keyframes fall{0%{transform:translateY(-104%);animation-timing-function:cubic-bezier(.4,0,.5,1)}42%{transform:none;animation-timing-function:ease-out}56%{transform:scaleY(1.07) rotate(1.6deg)}72%{transform:rotate(-1deg)}86%{transform:rotate(.5deg)}100%{transform:none}}
 .home.arriving #ribbon,.arriving .home #ribbon,.arriving .hero-in #ribbon{animation-delay:.5s}
 @media(prefers-reduced-motion:reduce){#cover{display:none}#ribbon{animation:none!important}}
+
+/* founder code pop-up: the ribbon drops a letter at a time as they type */
+#founder{--step:clamp(27px,4.6dvh,36px);margin:auto;width:min(620px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);border:0;padding:0;border-radius:var(--radius);background:var(--page);color:var(--ink);overflow:auto;box-shadow:20px 30px 60px rgb(0 0 0/.35)}
+#founder[open]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,5vw,44px);padding:0 clamp(18px,6vw,48px)}
+#founder::backdrop{background:rgb(20 20 20/.62)}
+#founder-close{position:absolute;top:8px;left:clamp(18px,6vw,48px);min-height:44px;border:0;padding:0;background:none;font-weight:500;text-decoration:underline;cursor:pointer}
+.founder-text{padding-block:72px 28px;min-height:calc(var(--step)*9 + 74px);align-self:center}
+#founder h2{font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.04;outline:0}
+#founder-lede{margin-top:12px}
+#founder form{margin-top:20px}#founder label{font-weight:600}
+#founder input{display:block;width:100%;min-height:50px;margin:8px 0 12px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--radius);background:#fff;color:var(--ink);font-size:1rem}
+#founder input[aria-invalid]{border-color:var(--error)}
+#founder .btn{width:100%;padding-inline:10px}#founder .fine{margin-top:10px}#founder .msg{margin-top:8px}
+#founder-done{margin-top:20px}#founder-done~.msg{color:var(--ink)}#founder form:not([hidden])~.msg{color:var(--error)}
+.code{margin-bottom:14px;padding:12px 0;border-block:1px solid var(--line);font-weight:800;font-size:clamp(1.6rem,6.4vw,2.3rem);line-height:1.1;letter-spacing:.06em;color:var(--navy);-webkit-user-select:all;user-select:all;outline:0}
+.tape{position:relative;width:clamp(48px,14vw,76px);filter:drop-shadow(5px 8px 7px rgb(0 0 0/.28))}
+.cloth{position:absolute;inset:0 0 auto;height:calc(46px + var(--step)*var(--shown,0) + 26px);background:var(--navy) url(../assets/img/ribbon-cloth.webp) 50% 0/300px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 20px),0 100%);transition:height .42s cubic-bezier(.3,1.35,.5,1)}
+.tape ol{position:absolute;inset:34px 0 auto}
+.tape li{height:var(--step);display:grid;place-items:center;font-weight:800;font-size:calc(var(--step)*.86);line-height:1;color:#fff;opacity:0;transform:translateY(-14px)}
+.tape li.on{opacity:1;transform:none;transition:opacity .25s .12s,transform .3s .08s}
+.links button{border:0;background:none;padding:10px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-height:480px){.founder-text{padding-block:52px 16px}#founder{--step:26px}}

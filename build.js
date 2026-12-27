@@ -29,7 +29,7 @@ const productSchema = (name, description, image, price, file) => (SITE_URL ? cru
 });
 const crumbs = (name) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#shop">MT 28:19 set</a></li><li aria-current="page">${name}</li></ol></nav>`;
 
-function page(file, { title, desc, body, head = '', bar = '', index = true, home = false, signup = true }) {
+function page(file, { title, desc, body, head = '', bar = '', index = true, home = false, signup = true, popup = true }) {
   const to = h => home ? h : 'index.html' + h;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -71,10 +71,26 @@ ${body}
     <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-msg"><button class="btn">Email me</button></div>
     <p class="msg" id="email-msg" role="status"></p>
   </form>` : ''}
-  <nav class="links" aria-label="Footer">${PRODUCTS.map(p => `<a href="${p.page}">${p.short}</a>`).join('')}<a href="${SET.page}">Founding set</a><a href="${to('#preorder')}">Pre-orders and refunds</a><a href="${to('#questions')}">Questions</a><a href="privacy.html">Privacy</a></nav>
+  <nav class="links" aria-label="Footer">${PRODUCTS.map(p => `<a href="${p.page}">${p.short}</a>`).join('')}<a href="${SET.page}">Founding set</a><a href="${to('#preorder')}">Pre-orders and refunds</a><a href="${to('#questions')}">Questions</a><a href="privacy.html">Privacy</a>${popup ? '<button id="founder-open" type="button">Founder code</button>' : ''}</nav>
   <p class="small">Verses quoted on this site are from the Berean Standard Bible, public domain.</p>
 </footer>
 ${bar}
+${popup ? `<dialog id="founder" aria-labelledby="founder-title">
+  <button id="founder-close" type="button">Close</button>
+  <div class="founder-text">
+    <h2 id="founder-title" tabindex="-1">Get the founder code</h2>
+    <p id="founder-lede">Type your email or phone number and the ribbon brings the code down. Use it when pre-orders open January 2.</p>
+    <form novalidate>
+      <label for="founder-contact">Email or phone number</label>
+      <input id="founder-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="founder-msg">
+      <button class="btn">Show the last letter</button>
+      <p class="fine">We’ll use it to email or text you about Epilego pre-orders. You can opt out any time. <a href="privacy.html">Privacy</a></p>
+    </form>
+    <div id="founder-done" hidden><p class="code" id="founder-code" tabindex="-1"></p><button class="btn" type="button">Copy code</button></div>
+    <p class="msg" id="founder-msg" role="status"></p>
+  </div>
+  <div class="tape" aria-hidden="true"><div class="cloth"></div><ol></ol></div>
+</dialog>` : ''}
 <dialog id="bag" aria-labelledby="bag-title">
   <div class="bag-top"><h2 id="bag-title">Your bag</h2><button id="bag-close" type="button">Close</button></div>
   <p id="bag-note" role="status"></p>
@@ -164,19 +180,19 @@ page(SET.page, {
 
 /* ---------- small pages ---------- */
 page('thank-you.html', {
-  title: 'You’re on the list | Epilego', desc: 'You’ll get an email when Epilego pre-orders open.', index: false, signup: false,
+  title: 'You’re on the list | Epilego', desc: 'You’ll get an email when Epilego pre-orders open.', index: false, signup: false, popup: false,
   body: `<section class="plain"><h1>You’re on the list</h1><p class="lede">We’ll email you when pre-orders open on January 2. Until then, read the verse the whole set is built on.</p><a class="btn" href="index.html#verse">Read the verse</a></section>`,
 });
 page('404.html', {
-  title: 'Page not found | Epilego', desc: 'This page doesn’t exist.', index: false,
+  title: 'Page not found | Epilego', desc: 'This page doesn’t exist.', index: false, popup: false,
   body: `<section class="plain"><h1>You’ve lost your place</h1><p class="lede">There’s no page at this address. It may have moved, or the link has a typo.</p><a class="btn" href="index.html">Go to the home page</a></section>`,
 });
 page('privacy.html', {
-  title: 'Privacy | Epilego', desc: 'What the Epilego preview site stores, and what it doesn’t.',
+  popup: false, title: 'Privacy | Epilego', desc: 'What the Epilego preview site stores, and what it doesn’t.',
   body: `<section class="plain"><h1>Privacy</h1>
   <p class="lede">This site is a preview. It doesn’t collect anything about you.</p>
   <h2>Your bag</h2><p>What you put in your bag is saved in your own browser so it’s there when you come back. It isn’t sent to us. Clearing your browser data removes it.</p>
-  <h2>Your email</h2><p>The email sign-up isn’t connected yet. If you type an address, it isn’t saved or sent.</p>
+  <h2>Your email or phone number</h2><p>The email sign-up and the founder code pop-up aren’t connected yet. If you type an address or number, it isn’t saved or sent. Your browser remembers that you’ve seen the pop-up or have the code, so it doesn’t keep opening.</p>
   <h2>Tracking</h2><p>There are no analytics, ads or tracking cookies on this site.</p>
   <h2>When the store opens</h2><p>Taking orders means handling names, addresses and payments. This page will be replaced with a full policy before that happens.</p></section>`,
 });

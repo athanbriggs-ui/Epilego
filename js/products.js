@@ -31,7 +31,10 @@ const SET = { id: 'mt-2819-founding-set', page: 'founding-set.html', name: 'Foun
 const FREE_SHIPPING_OVER = 60;
 const MIN_PIECES = 2; // pre-orders are sets of two or three pieces; the Founding set counts as three
 
-// Where the email sign-up form sends addresses. Empty = not connected.
+// The code the opening pop-up gives out. Anyone can read it in this file, so the store must enforce any limits.
+const FOUNDER_CODE = 'FOUNDERS';
+
+// Where the email sign-up and the pop-up send addresses and numbers. Empty = not connected.
 const SIGNUP_URL = '';
 
 if (typeof module !== 'undefined') module.exports = { PRODUCTS, SET, FREE_SHIPPING_OVER, MIN_PIECES };

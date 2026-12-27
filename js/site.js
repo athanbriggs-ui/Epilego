@@ -205,4 +205,102 @@
       btn.disabled = false; btn.textContent = 'Email me';
     }
   });
+
+  /* ---------- the founder code pop-up ---------- */
+  const pop = $('#founder');
+  if (pop) {
+    const LAST = FOUNDER_CODE.length - 1;
+    const store = (box, key, val) => { try { return val ? window[box].setItem(key, val) : window[box].getItem(key); } catch { return null; } };
+    const input = $('#founder-contact'), msg = $('#founder-msg'), code = $('#founder-code'), done = $('#founder-done'), form = $('form', pop), list = $('ol', pop), cloth = $('.cloth', pop);
+    list.replaceChildren(...[...FOUNDER_CODE].map(() => document.createElement('li')));
+    code.style.setProperty('--n', FOUNDER_CODE.length);
+
+    // The ribbon moves one letter at a time, so a pasted or autofilled address still reveals slowly.
+    let shown = 0, want = 0, timer;
+    const paint = () => {
+      [...list.children].forEach((li, i) => { li.textContent = i < shown ? FOUNDER_CODE[i] : ''; li.classList.toggle('on', i < shown); });
+      cloth.style.setProperty('--shown', shown);
+    };
+    const step = () => {
+      clearTimeout(timer);
+      if (shown === want) return;
+      shown += Math.sign(want - shown);
+      paint();
+      timer = setTimeout(step, 130);
+    };
+    const digits = v => v.replace(/\D/g, '');
+    const isPhone = v => /^[+\d\s().-]+$/.test(v);
+    const progress = v => isPhone(v) ? digits(v).length / 10 : v.length / 14;
+    input.addEventListener('input', () => {
+      const v = input.value.trim();
+      msg.textContent = '';
+      input.removeAttribute('aria-invalid');
+      want = v ? Math.min(LAST, Math.max(1, Math.floor(progress(v) * LAST))) : 0;
+      step();
+    });
+
+    const oldCopy = () => { // for browsers that block the clipboard API; must run inside the open dialog
+      const t = document.createElement('textarea');
+      t.value = FOUNDER_CODE; t.readOnly = true; t.style.cssText = 'position:fixed;opacity:0;font-size:16px';
+      pop.append(t); t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      t.remove();
+      return ok;
+    };
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(FOUNDER_CODE); return true; } catch { return oldCopy(); }
+    };
+    const told = ok => ok ? 'Copied to your clipboard.' : 'Your browser blocked copying. Press and hold the code to copy it.';
+
+    const finish = () => {
+      want = FOUNDER_CODE.length; step();
+      form.hidden = true; done.hidden = false;
+      code.textContent = FOUNDER_CODE;
+      $('#founder-title').textContent = 'You have the founder code';
+      $('#founder-lede').textContent = 'Use it when pre-orders open January 2.';
+    };
+    const send = async v => {
+      if (!SIGNUP_URL) return 'Sign-ups aren’t connected in this preview, so your details weren’t saved.';
+      try {
+        const r = await fetch(SIGNUP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(isPhone(v) ? { phone: v } : { email: v }) });
+        if (!r.ok) throw 0;
+        return '';
+      } catch { return 'The code is yours, but we couldn’t save your details. Try the email form at the bottom of the page.'; }
+    };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = input.value.trim(), n = digits(v).length;
+      const bad = !v ? 'Type your email or phone number first.'
+        : isPhone(v) ? (n < 10 || n > 15 ? 'That number looks incomplete. Include the area code.' : '')
+        : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email looks incomplete. It needs an @ and a domain, like you@example.com.';
+      msg.textContent = bad;
+      if (bad) { input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      const copying = copy(); // first, while the tap still counts as permission
+      const sending = send(v);
+      store('localStorage', 'epilego-founder', '1');
+      finish();
+      code.focus({ preventScroll: true });
+      const text = told(await copying);
+      msg.textContent = text;
+      const problem = await sending;
+      if (problem) msg.textContent = text + ' ' + problem;
+    });
+    $('.btn', done).addEventListener('click', async () => { msg.textContent = told(await copy()); });
+
+    const open = () => {
+      pop.showModal();
+      // On phones, don't throw the keyboard over the pop-up before they've read it.
+      (!done.hidden ? code : matchMedia('(pointer:fine)').matches ? input : $('#founder-title')).focus({ preventScroll: true });
+    };
+    pop.addEventListener('close', () => store('sessionStorage', 'epilego-founder-seen', '1'));
+    $('#founder-close').addEventListener('click', () => pop.close());
+    pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
+    $('#founder-open').addEventListener('click', open);
+
+    // Opens by itself once per visit, and never again once they have the code.
+    if (store('localStorage', 'epilego-founder')) finish();
+    else if (!store('sessionStorage', 'epilego-founder-seen') && !window.epilegoFounderSeen) open();
+    window.epilegoFounderSeen = true;
+  }
 }
