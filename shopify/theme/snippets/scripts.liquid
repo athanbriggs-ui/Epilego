@@ -1,5 +1,6 @@
 {%- comment -%} Motion effects, one file each. Delete a line to turn that effect off. {%- endcomment -%}
 <script src="{{ 'site.js' | asset_url }}" defer></script>
+<script src="{{ 'motion-flow.js' | asset_url }}" defer></script>
 <script src="{{ 'transition.js' | asset_url }}" defer></script>
 {%- if template.name == 'index' -%}
   <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
@@ -7,6 +8,7 @@
 {%- endif %}
 <script src="{{ 'motion-press.js' | asset_url }}" defer></script>
 <script src="{{ 'motion-bag.js' | asset_url }}" defer></script>
+<script src="{{ 'motion-reveal.js' | asset_url }}" defer></script>
 {%- if template.name == 'index' %}
 <script src="{{ 'motion-light-words.js' | asset_url }}" defer></script>
 <script src="{{ 'motion-scramble.js' | asset_url }}" defer></script>

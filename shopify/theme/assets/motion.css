@@ -28,6 +28,9 @@
 .pics .lens img{position:absolute;inset:0 auto auto 0;max-width:none;max-height:none;object-fit:contain;transform-origin:0 0;transition:none;filter:none}
 .pics figcaption{z-index:1}.zoomed figcaption{opacity:0}
 
+/* reveal.js */
+.name{overflow:clip}.hero .giant,.hero .stage img,.name>img{will-change:transform}
+
 /* scramble.js */
 .scr{position:relative;display:inline-block}.scr.run>.real{opacity:0}
 .scr i{position:absolute;display:flex;justify-content:center;font-style:inherit;white-space:pre}

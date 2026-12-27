@@ -15,7 +15,7 @@ const mark = dark => `<svg viewBox="14 10 290 398" stroke-linejoin="round" aria-
 const coverMark = `<svg viewBox="14 10 290 398" stroke-linejoin="round"><path d="${E}" fill="#e3d9c9"/><clipPath id="slot"><path d="M14 13H304V408H14Z"/></clipPath><g clip-path="url(#slot)"><g class="drop"><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/></g></g></svg>`;
 
 // Motion effects, one file each. Delete a name to turn that effect off.
-const MOTION = { every: ['press', 'bag'], home: ['light-words', 'scramble', 'magnetic'], product: ['magnifier', 'magnetic'] };
+const MOTION = { every: ['press', 'bag', 'reveal'], home: ['light-words', 'scramble', 'magnetic'], product: ['magnifier', 'magnetic'] };
 const bagIcon = '<svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>';
 
 const img = (i, extra = 'loading="lazy"') => `<img src="${i.src}" width="${i.w}" height="${i.h}" alt="${i.alt}" ${extra}>`;
@@ -108,6 +108,7 @@ ${popup ? `<dialog id="founder" aria-labelledby="founder-title">
 </dialog>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
+<script src="js/motion/flow.js"></script>
 <script src="js/transition.js"></script>
 ${home ? `<script src="js/vendor/gsap.min.js"></script>\n<script src="js/vendor/ScrollTrigger.min.js"></script>\n` : ''}${[...MOTION.every, ...motion].map(m => `<script src="js/motion/${m}.js"></script>`).join('\n')}
 </body>
