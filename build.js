@@ -88,7 +88,7 @@ ${popup ? `<dialog id="founder" aria-labelledby="founder-title">
     <form novalidate>
       <label for="founder-contact">Email or phone number</label>
       <input id="founder-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="founder-msg">
-      <button class="btn">Show the last letter</button>
+      <button class="btn">Show the full code</button>
       <p class="fine">We’ll use it to email or text you about Epilego pre-orders. You can opt out any time. <a href="privacy.html">Privacy</a></p>
     </form>
     <div id="founder-done" hidden><p class="code" id="founder-code" tabindex="-1"></p><button class="btn" type="button">Copy code</button></div>

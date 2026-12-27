@@ -7,7 +7,7 @@
       <input type="hidden" name="contact[tags]" value="newsletter,founder">
       <label for="founder-contact">Email</label>
       <input id="founder-contact" name="contact[email]" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="founder-msg">
-      <button class="btn">Show the last letter</button>
+      <button class="btn">Show the full code</button>
       <p class="fine">We’ll use it to email you about Epilego pre-orders. You can opt out any time.{% if shop.privacy_policy.url %} <a href="{{ shop.privacy_policy.url }}">Privacy</a>{% endif %}</p>
     {%- endform -%}
     <div id="founder-done" hidden><p class="code" id="founder-code" tabindex="-1"></p><button class="btn" type="button">Copy code</button></div>
