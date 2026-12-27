@@ -71,13 +71,13 @@ main>section>*,footer>*{position:relative;z-index:2}.hero>.word,.hero>.call,.her
 
 #shop{background:var(--linen);color:var(--black);padding-block:clamp(70px,9vw,130px);overflow:hidden}
 #shop h2{font-size:clamp(3rem,10.5vw,10rem);letter-spacing:-.05em;line-height:.86;color:var(--navy);text-align:center}.intro{max-width:46ch;margin:22px auto 0;text-align:center;text-wrap:balance}
-.ring{height:clamp(380px,46vw,640px);perspective:2600px;margin-top:20px;position:relative}
-.ring ul{--r:clamp(270px,39vw,600px);position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-5deg) rotateY(var(--a,0deg));transition:transform .9s cubic-bezier(.3,.7,.2,1)}
-.ring li{position:absolute;width:clamp(210px,29vw,440px);aspect-ratio:.86;translate:-50% -50%;transform:rotateY(calc(var(--i)*60deg)) translateZ(var(--r));background:linear-gradient(160deg,#fff,#e9e6e0);box-shadow:0 24px 40px rgb(50 38 22/.16);display:grid;grid-template:100%/100%;padding:13%;transform-style:preserve-3d}
-.ring li img{grid-area:1/1;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;filter:drop-shadow(8px 16px 12px rgb(0 0 0/.35))}
-.ring li img+img{transform:rotateY(180deg)}
+/* The clothes, in 3D. The plain picture holds the place until they load, or where 3D isn't available. */
+.ring{height:clamp(420px,48vw,700px);margin:20px calc(var(--gut)*-1) 0;position:relative}
+.ring ul,.ring li,.three{position:absolute;inset:0}.ring li{display:grid;place-items:center}.ring li:not(:first-child){display:none}
+.ring img{width:min(80%,520px);height:80%;object-fit:contain;filter:drop-shadow(14px 24px 18px rgb(40 30 18/.3));transition:opacity .4s}
+.three{width:100%;height:100%;touch-action:pan-y;cursor:grab;animation:arrive .5s}.three:active{cursor:grabbing}.live img{opacity:0}@keyframes arrive{from{opacity:0}}
 .deal{display:grid;grid-template-columns:1fr auto 1fr;gap:24px clamp(24px,5vw,70px);align-items:end;margin-top:clamp(20px,3vw,40px)}
-.deal h3{font-size:clamp(1.75rem,3vw,2.75rem);color:var(--navy)}.deal .buy{justify-self:end}
+.deal h3{font-size:clamp(1.75rem,3vw,2.75rem);color:var(--navy)}.deal .buy{justify-self:end}#more{min-height:2lh}#spin{min-width:92px}@media(min-width:761px) and (max-width:1000px){#more{min-height:4lh}}
 .turn{display:flex;gap:10px}.turn button{min-height:52px;padding:0 22px;border:1.5px solid #8b8a88;border-radius:3px;background:var(--linen);font-weight:600}.turn button:hover{border-color:var(--navy);color:var(--navy)}
 
 #wall{padding-block:clamp(70px,9vw,140px)}
@@ -97,7 +97,7 @@ footer .row{display:flex;justify-content:space-between;align-items:end;gap:30px;
 .huge{font-weight:800;font-size:23vw;line-height:.74;letter-spacing:-.055em;margin:clamp(40px,6vw,90px) 0 -.06em -.05em;color:#fff;white-space:nowrap}
 @media(max-width:760px){
  .hero{height:680px;min-height:0}.word{top:455px}.call{top:140px;right:var(--gut);max-width:none}.call p{display:none}.hero .btn{margin-top:14px}.ask{left:var(--gut);right:var(--gut);width:auto;top:266px}
- .ring li{padding:8%}.deal,#name,#pack{grid-template-columns:minmax(0,1fr)}.deal .buy{justify-self:start}#name img{min-height:0;aspect-ratio:1.1}#name div{padding:10px var(--gut) 60px}}
+ .deal,#name,#pack{grid-template-columns:minmax(0,1fr)}.deal .buy{justify-self:start}#name img{min-height:0;aspect-ratio:1.1}#name div{padding:10px var(--gut) 60px}}
 
 
 /* Every page */
