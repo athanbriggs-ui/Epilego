@@ -2,7 +2,7 @@
   <button id="founder-close" type="button">Close</button>
   <div class="founder-text">
     <h2 id="founder-title" tabindex="-1">Get the founder code</h2>
-    <p id="founder-lede">Type your email and the ribbon brings the code down. It takes 10% off {% if settings.preorders_open %}your pre-order{% else %}when pre-orders open {{ settings.open_date }}{% endif %}, and it only works with your email.</p>
+    <p id="founder-lede">Type your email and the ribbon brings the code down. It takes {{ settings.founder_percent }}% off {% if settings.preorders_open %}your pre-order{% else %}when pre-orders open {{ settings.open_date }}{% endif %}, and it only works with your email.</p>
     {%- form 'customer', id: 'founder-form', novalidate: 'novalidate' -%}
       <input type="hidden" name="contact[tags]" value="newsletter,founder">
       <label for="founder-contact">Email</label>
@@ -10,7 +10,7 @@
       <button class="btn">Show the full code</button>
       <p class="fine">We’ll use it to email you about Epilego pre-orders. You can opt out any time.{% if shop.privacy_policy.url %} <a href="{{ shop.privacy_policy.url }}">Privacy</a>{% endif %}</p>
     {%- endform -%}
-    <div id="founder-done" hidden><p class="code" id="founder-code" tabindex="-1"></p><button class="btn" type="button">Copy code</button></div>
+    <div id="founder-done" hidden><p class="code" id="founder-code" tabindex="-1"></p><button class="btn quiet" type="button">Copy code</button><a class="btn" id="founder-next" href="{{ routes.root_url }}#set">Choose your sizes</a></div>
     <p class="msg" id="founder-msg" role="status"></p>
   </div>
   <div class="tape" aria-hidden="true"><div class="cloth"></div><ol></ol></div>

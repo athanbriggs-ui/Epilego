@@ -19,6 +19,7 @@
     <div class="set-info" id="set">
       <h3><a href="{{ set.url }}">{{ set.title }}</a></h3>
       <p class="price">{{ set.price | money_without_trailing_zeros }}{% if apart > set.price %} <s><span class="sr">Bought apart: </span>{{ apart | money_without_trailing_zeros }}</s>{% endif %}</p>
+      {% render 'founder-price', cents: set.price %}
       <p>Tee, hoodie and sweats together. We’re making {{ settings.set_count }} sets.</p>
       {% render 'buy-form', product: set, button: 'Add the set to bag', home: true %}
     </div>

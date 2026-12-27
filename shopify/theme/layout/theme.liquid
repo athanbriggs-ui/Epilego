@@ -47,6 +47,7 @@
     <a href="{{ root }}#preorder">Pre-orders and refunds</a><a href="{{ root }}#questions">Questions</a>
     {%- if pages.contact.id -%}<a href="{{ pages.contact.url }}">Contact</a>{%- endif -%}
     {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}
+    {%- if pages.founders.id -%}<a href="{{ pages.founders.url }}">Founder account</a>{%- endif -%}
     {%- if settings.founder_code != blank -%}<button id="founder-open" type="button">Founder code</button>{%- endif -%}
   </nav>
   <p class="small">Verses quoted on this site are from the Berean Standard Bible, public domain.</p>

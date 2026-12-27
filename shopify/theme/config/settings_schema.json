@@ -70,6 +70,24 @@
         "info": "Must match a discount code you create under Discounts. Leave it empty to hide the pop-up."
       },
       {
+        "type": "range",
+        "id": "founder_percent",
+        "label": "Percent off",
+        "info": "Only changes the words and prices shown. Set the real amount under Discounts.",
+        "min": 0,
+        "max": 50,
+        "step": 5,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "checkbox",
+        "id": "founder_signups",
+        "label": "Founder accounts can still be made",
+        "info": "Turn this off when pre-orders close.",
+        "default": true
+      },
+      {
         "type": "checkbox",
         "id": "founder_auto",
         "label": "Open the pop-up when someone arrives",

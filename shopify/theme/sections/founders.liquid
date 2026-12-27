@@ -1,0 +1,71 @@
+{%- comment -%}
+  The founder account. Shopify signs people in with a code sent to their own inbox, so this page only has to
+  check that the email signed in with is one that signed up for the founder code, and that it has an order.
+  The tag founder-for-life is added by hand (or by Claude) once pre-orders close.
+{%- endcomment -%}
+{%- liquid
+  assign here = page.url | url_encode
+  assign sign_in = '/customer_authentication/login?return_to=' | append: here
+  assign listed = false
+  if customer.tags contains 'founder' or customer.tags contains 'newsletter'
+    assign listed = true
+  endif
+  assign set = all_products['mt-2819-founding-set']
+  assign shop_url = set.url | default: routes.root_url
+-%}
+<section class="plain founders">
+{%- if customer.tags contains 'founder-for-life' -%}
+  <h1>You’re a founder</h1>
+  <p class="lede">Your founder discount is tied to {{ customer.email }}, for life. Use that email whenever you order.</p>
+  <a class="btn" href="{{ routes.root_url }}#shop">See the shop</a>
+{%- elsif settings.founder_signups == false -%}
+  <h1>Founder accounts are closed</h1>
+  <p class="lede">They were for people who pre-ordered the first drop by {{ settings.close_date }}.</p>
+  <a class="btn" href="{{ routes.root_url }}#shop">See the shop</a>
+{%- elsif customer and listed == false -%}
+  <h1>This isn’t the email you signed up with</h1>
+  <p class="lede">You’re signed in as {{ customer.email }}. Your founder account has to use the same email you gave us for the founder code.</p>
+  <p>Sign out, then come back to this page with the right email.</p>
+  <a class="btn" href="{{ routes.account_logout_url }}">Sign out</a>
+  {%- if settings.founder_code != blank -%}<p class="fine">Never signed up? <button type="button" class="get-code">Get the founder code</button> with {{ customer.email }}, then reload this page.</p>{%- endif -%}
+{%- elsif customer and customer.orders_count > 0 -%}
+  <h1>You’re in</h1>
+  <p class="lede">You’ve pre-ordered and your founder account is made. There’s nothing left to do.</p>
+  <p>Your founder discount is tied to {{ customer.email }}. We’ll turn it on for later orders after pre-orders close on {{ settings.close_date }}, and email you when it’s ready.</p>
+  <a class="btn" href="{{ routes.account_url }}">See your order</a>
+{%- elsif customer -%}
+  <h1>Your account is made. Now pre-order.</h1>
+  <p class="lede">Order by {{ settings.close_date }} with {{ customer.email }}, and you keep your founder discount for life.</p>
+  <p>{% render 'when' %}</p>
+  <a class="btn" href="{{ shop_url }}">Choose your sizes</a>
+{%- else -%}
+  <h1>{{ section.settings.heading }}</h1>
+  <p class="lede">{{ section.settings.text }}</p>
+  <ol class="todo">
+    <li><strong>Sign in with the same email</strong><span>Use the one you gave us for the founder code. We’ll send a sign-in code to that inbox, so nobody else can use your account.</span></li>
+    <li><strong>Pre-order with that email</strong><span>Pre-orders run {{ settings.open_date }} to {{ settings.close_date }}. You can do this before or after you make your account.</span></li>
+    <li><strong>Keep your discount</strong><span>Do both by {{ settings.close_date }} and your founder discount stays on your account for life. After that, founder accounts close.</span></li>
+  </ol>
+  <a class="btn" href="{{ sign_in }}" rel="nofollow">Make my founder account</a>
+{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Founder account",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Make your founder account"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "It keeps your founder discount for life. Only people who pre-order the first drop can have one."
+    }
+  ]
+}
+{% endschema %}

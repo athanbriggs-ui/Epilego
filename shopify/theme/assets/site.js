@@ -1,13 +1,14 @@
 {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const { set: SET, pieces: PIECES, currency, freeOver, minPieces, urls, founderCode: FOUNDER_CODE } = window.EPILEGO; // snippets/config.liquid
+  const { set: SET, pieces: PIECES, currency, freeOver, minPieces, urls, founderCode: FOUNDER_CODE, founderPercent } = window.EPILEGO; // snippets/config.liquid
   const money = cents => new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
 
   /* ---------- bag: Shopify's own cart ---------- */
   const MAX = 10, OFFLINE = 'We couldn’t reach the shop. Check your connection and try again.';
   const drawer = $('#bag'), note = $('#bag-note');
-  let cart = null;
+  let cart = null, hasCode = false;
+  try { hasCode = !!FOUNDER_CODE && !!localStorage.getItem('epilego-founder'); } catch {}
 
   const api = async (path, body) => {
     let r;
@@ -35,6 +36,11 @@
     const pieces = cart.items.reduce((n, l) => n + l.quantity * (l.handle === SET?.handle ? 3 : 1), 0);
     count(cart.item_count);
     $('#bag-total').textContent = money(cart.total_price);
+    // Carries the code to checkout. Shopify still checks the email there before it takes anything off.
+    const off = $('#bag-founder');
+    off.hidden = !hasCode || !founderPercent;
+    off.textContent = `${money(Math.round(cart.total_price * (100 - founderPercent) / 100))} with ${FOUNDER_CODE}, when you check out with the email you signed up with.`;
+    if ($('#bag-code')) $('#bag-code').disabled = !hasCode;
     $('#bag-ship').textContent = cart.total_price > freeOver ? 'Your order ships free.' : `Orders over ${money(freeOver)} ship free.`;
     $('#bag-min').hidden = pieces >= minPieces;
     $('#bag-go')?.setAttribute('aria-disabled', pieces < minPieces);
@@ -257,6 +263,9 @@
 
     const finish = () => {
       want = FOUNDER_CODE.length; step();
+      hasCode = true;
+      if (cart) draw();
+      $$('.with-code').forEach(p => { $('span', p).textContent = $('span', p).textContent.replace('the founder code', 'your founder code'); $('button', p)?.remove(); });
       form.hidden = true; done.hidden = false;
       code.textContent = FOUNDER_CODE;
       $('#founder-title').textContent = 'You have the founder code';
@@ -292,7 +301,7 @@
       const problem = await sending;
       if (problem) msg.append(' ', problem);
     });
-    $('.btn', done).addEventListener('click', async () => { msg.textContent = told(await copy()); });
+    $('button', done).addEventListener('click', async () => { msg.textContent = told(await copy()); });
 
     const open = () => {
       pop.showModal();
@@ -303,6 +312,16 @@
     $('#founder-close').addEventListener('click', () => pop.close());
     pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
     $('#founder-open').addEventListener('click', open);
+    $$('.get-code').forEach(b => b.addEventListener('click', open));
+    // On a page with sizes, go to them. Anywhere else the link goes to the set.
+    $('#founder-next').addEventListener('click', e => {
+      const sizes = $('.buy');
+      if (!sizes) return;
+      e.preventDefault();
+      pop.close();
+      sizes.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      $('input,button', sizes)?.focus({ preventScroll: true });
+    });
 
     // Opens by itself once per visit, and never again once they have the code.
     if (store('localStorage', 'epilego-founder')) finish();

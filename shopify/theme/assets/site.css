@@ -317,3 +317,13 @@ html.arriving,html.covering{scroll-behavior:auto}
 .basket .total{display:flex;justify-content:space-between;margin-block:var(--s4) var(--s2);font-weight:700;font-size:1.25rem;color:var(--navy)}
 .basket-go{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}.basket-go .btn{margin:0}.btn.quiet{background:none;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn.quiet:hover{background:var(--wall)}
 .gate{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:var(--s3)}.gate .logo{justify-items:start}.gate h1{color:var(--metal)}.gate details{margin-top:var(--s5)}.gate summary{min-height:44px;cursor:pointer;text-decoration:underline}
+
+/* founder price and founder account */
+.with-code{font-weight:500}.set-info .with-code{margin:-8px 0 14px}.info .with-code{margin:calc(var(--s2)*-1) 0 var(--s3)}
+.get-code{border:0;background:none;padding:0;min-height:44px;color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer}
+#founder-done .btn{margin-top:12px}#bag-founder{font-weight:600;color:var(--navy)}
+.founders .lede{max-width:52ch}.founders>p:not(.lede){margin-top:var(--s2);max-width:60ch}
+.todo{list-style:none;padding:0;margin-top:var(--s4);max-width:760px}
+.todo li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:var(--s1) var(--s4);padding-block:18px;border-top:1px solid var(--line)}
+.todo strong{color:var(--navy);font-size:1.1875rem}
+@media(max-width:860px){.todo li{grid-template-columns:minmax(0,1fr)}}

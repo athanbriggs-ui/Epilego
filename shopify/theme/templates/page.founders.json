@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "founders": {
+      "type": "founders"
+    }
+  },
+  "order": [
+    "founders"
+  ]
+}

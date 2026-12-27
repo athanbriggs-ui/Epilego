@@ -41,13 +41,14 @@
   <div class="info">
     <h1>{{ product.title }}</h1>
     <p class="price">{{ product.price | money_without_trailing_zeros }}{% if is_set and apart > product.price %} <s><span class="sr">Bought apart: </span>{{ apart | money_without_trailing_zeros }}</s>{% endif %}</p>
+    {% render 'founder-price', cents: product.price %}
     {{ parts.first }}
     {%- if is_set -%}<p>We’re making {{ settings.set_count }} sets.</p>{%- assign button = 'Add the set to bag' -%}{%- else -%}{%- assign button = 'Add to bag' -%}{%- endif -%}
     {% render 'buy-form', product: product, button: button %}
     {%- if parts.size > 1 -%}{{ parts | slice: 1, 9 | join: '<ul' | prepend: '<ul class="details"' }}{%- endif -%}
     <div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
-      <p>The founder code takes 10% off your pre-order. After that you get a personal code for 10% off later orders, for life.</p>
+      <p>The founder code takes {{ settings.founder_percent }}% off your pre-order. Make a founder account by {{ settings.close_date }} and you keep your founder discount for life.{% if pages.founders.id %} <a href="{{ pages.founders.url }}">How it works</a>{% endif %}</p>
       <p>If we don’t reach our {{ settings.goal }} goal, you’re refunded in full. <a href="{{ routes.root_url }}#preorder">How pre-orders work</a></p>
     </div>
     {%- if set.id and is_set == false and apart > set.price -%}<p><a href="{{ set.url }}">Get all three for {{ set.price | money_without_trailing_zeros }}</a>, {{ apart | minus: set.price | money_without_trailing_zeros }} less than buying them apart.</p>{%- endif -%}

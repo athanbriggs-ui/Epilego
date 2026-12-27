@@ -1,0 +1,8 @@
+{%- doc -%}
+  What a price comes to with the founder code. assets/site.js hides the button once they have the code.
+  @param {number} cents
+{%- enddoc -%}
+{%- if settings.founder_code != blank and settings.founder_percent > 0 -%}
+{%- assign keep = 100 | minus: settings.founder_percent -%}
+<p class="with-code"><span>{{ cents | times: keep | divided_by: 100.0 | round | money_without_trailing_zeros }} with the founder code.</span> <button type="button" class="get-code">Get the code</button></p>
+{%- endif -%}

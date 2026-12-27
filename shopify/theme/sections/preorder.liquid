@@ -8,7 +8,7 @@
       <li><strong>{{ settings.open_date }}</strong><span>Pre-orders open. Order all three pieces, or any two.</span></li>
       <li><strong>{{ settings.close_date }}</strong><span>Pre-orders close. Reaching {{ settings.goal }} pays our manufacturer to make the drop, and every order counts toward it.</span></li>
     </ol>
-    <p class="founder">{{ section.settings.founder }}</p>
+    <p class="founder">{{ section.settings.founder }}{% if pages.founders.id %} <a href="{{ pages.founders.url }}">Founder accounts</a>{% endif %}</p>
     <p class="rule">If we don’t reach {{ settings.goal }} by {{ settings.close_date }}, every order is refunded in full.</p>
   </div>
 </section>
@@ -33,7 +33,7 @@
       "type": "textarea",
       "id": "founder",
       "label": "Founder discount",
-      "default": "The founder code takes 10% off your pre-order. Everyone who pre-orders then gets a personal code for 10% off later orders, for life. Both work together with our other discount codes."
+      "default": "The founder code takes 10% off your pre-order. Pre-order, make a founder account with the same email before pre-orders close, and you keep your founder discount for life."
     },
     {
       "type": "paragraph",
