@@ -1,0 +1,51 @@
+/* Shared by the three concepts: fonts, brand colors, buttons, bag. Each concept's own look is in its own page. */
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-greek-400-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-greek-ext-400-italic.woff2) format("woff2");font-style:italic;font-display:swap;unicode-range:U+1F00-1FFF}
+:root{color-scheme:light;--navy:#002960;--black:#141414;--metal:#e3d9c9;--linen:#eee8de;--stone:#4c4c50;--gold:#fbe061;
+  --sans:Geoform,Outfit,"Century Gothic",sans-serif;--serif:"EB Garamond",Georgia,serif;--gut:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font:400 1.0625rem/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset,blockquote,figure{margin:0;padding:0;border:0}
+ul,ol{list-style:none}img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3{font-weight:700;line-height:1.05;text-wrap:balance}
+a{color:inherit;text-underline-offset:.22em}button,input{font:inherit;color:inherit}button{cursor:pointer}
+section,header.top,footer{padding-inline:var(--gut)}
+:focus-visible{outline:3px solid var(--focus,var(--navy));outline-offset:3px}
+.on-dark{--focus:var(--metal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:0;border-radius:3px;background:var(--navy);color:#fff;font-weight:600;letter-spacing:.02em;text-decoration:none}
+.btn:hover{background:#013b88}
+.btn.light{background:var(--metal);color:var(--black)}.btn.light:hover{background:#fff}
+.btn.dark{background:var(--black);color:#fff}.btn.dark:hover{background:#333}
+header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:20px}
+header.top nav{display:flex;gap:clamp(14px,2vw,28px)}
+header.top nav a,.bag-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-weight:500;text-decoration:none}
+header.top nav a:hover,.bag-open:hover{text-decoration:underline}
+.bag-open{justify-self:end}.bag-open svg{width:20px}
+.logo{display:grid;justify-items:center;gap:7px;text-decoration:none;font-weight:700;letter-spacing:.14em;line-height:1}
+.logo svg{height:46px;width:auto}.logo span{margin-right:-.14em}
+.buy{display:grid;gap:14px}
+.sizes{display:flex;gap:8px}
+.sizes label{position:relative;cursor:pointer}
+.sizes input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sizes span{display:grid;place-items:center;width:48px;height:44px;border:1.5px solid currentColor;border-radius:3px;font-weight:600}
+.sizes input:checked+span{background:var(--pick,var(--navy));border-color:var(--pick,var(--navy));color:var(--pick-ink,#fff)}
+.sizes input:focus-visible+span{outline:3px solid var(--focus,var(--navy));outline-offset:3px}
+.note-line{font-size:.9375rem}
+#bag{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);height:100dvh;max-height:none;max-width:none;margin:0;padding:28px;border:0;background:#fff;color:var(--black);transform-origin:var(--ox,80%) var(--oy,40px)}
+#bag::backdrop{background:rgb(10 12 18/.5)}
+#bag[open]{display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+#bag header{display:flex;justify-content:space-between;align-items:center}
+#bag h2{font-size:1.75rem;color:var(--navy)}
+#bag button.txt{min-height:44px;border:0;background:none;padding:0;text-decoration:underline}
+#bag li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding-block:14px;border-bottom:1px solid #d3d3d6}
+#bag li img{width:76px;height:76px;object-fit:contain;background:#ededee;padding:6px}
+#bag .sum{display:flex;justify-content:space-between;font-weight:700;font-size:1.25rem;margin-bottom:14px}
+#bag .btn{width:100%}
+.fly{position:fixed;z-index:50;pointer-events:none}
+@media(max-width:760px){header.top{grid-template-columns:1fr auto}header.top .logo{order:-1;justify-items:start}header.top nav{grid-column:1/-1;order:3}.logo svg{height:40px}.logo{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
