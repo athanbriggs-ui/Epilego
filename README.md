@@ -13,6 +13,9 @@ The `.html` files in this folder are generated, so don't edit them directly. Cha
 | Product page, privacy, thank-you, "page not found" and footer words | `build.js` |
 | Colors, spacing and fonts | the `:root` block at the top of `css/site.css` |
 | Pictures | `assets/img/` |
+| Page-change animation | `js/transition.js` for timing, `#cover` in `css/site.css` for the look |
+
+Colors aim for 60% white and light grey, 30% matte black (the clothes count), 10% navy. Each page gets one navy band.
 
 ## Before launch
 

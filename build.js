@@ -12,7 +12,7 @@ const mark = dark => `<svg viewBox="14 10 290 398" stroke-linejoin="round" aria-
   ? `<path d="${E}" fill="#e3d9c9"/><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/>`
   : `<path d="${E}" fill="#fff" stroke="#002960" stroke-width="9"/><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#002960" stroke-width="9"/>`}</svg>`;
 
-const coverMark = `<svg viewBox="14 10 290 398" stroke-linejoin="round"><path d="${E}" fill="#e3d9c9"/><g class="drop"><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/></g></svg>`;
+const coverMark = `<svg viewBox="14 10 290 398" stroke-linejoin="round"><path d="${E}" fill="#e3d9c9"/><clipPath id="slot"><path d="M14 13H304V408H14Z"/></clipPath><g clip-path="url(#slot)"><g class="drop"><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/></g></g></svg>`;
 
 const img = (i, extra = 'loading="lazy"') => `<img src="${i.src}" width="${i.w}" height="${i.h}" alt="${i.alt}" ${extra}>`;
 const sizes = (p, inSet) => `<fieldset class="sizes"><legend${inSet ? '' : ' class="alone"'}>${inSet ? p.short : 'Size'}</legend>${p.sizes.map(s =>
@@ -64,7 +64,7 @@ ${head}</head>
 <main id="main">
 ${body}
 </main>
-<footer class="navy foot">
+<footer class="dark foot">
   <a class="logo" href="${home ? '#top' : 'index.html'}" aria-label="Epilego, home">${mark(true)}<span>EPILEGO</span></a>
   ${signup ? `<form id="signup" novalidate>
     <label for="email">Get an email when pre-orders open</label>
@@ -108,7 +108,7 @@ page('index.html', {
 
 /* ---------- products ---------- */
 const when = '<p class="fine">Pre-orders run January 2 to 8. You can fill your bag now. <a href="index.html#fit">Sizes and fit</a></p>';
-const buyBar = (name, price) => `<button class="bar" id="bar" type="button"><span>${name}, $${price}</span><strong>Add to bag</strong></button>`;
+const buyBar = (name, price) => `<button class="bar" id="bar" type="button"><span>${name}, $${price}</span><strong>${name === SET.name ? 'Choose sizes' : 'Choose a size'}</strong></button>`;
 const terms = `<div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
       <p>If we don’t reach our $5,100 goal, you’re refunded in full. <a href="index.html#preorder">How pre-orders work</a></p>
@@ -134,7 +134,7 @@ for (const p of PRODUCTS) page(p.page, {
     <p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>
   </div>
 </section>
-<section class="dark ask"><h2>Someone’s going to ask about it</h2><p class="lede">This design comes from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>
+<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">This design comes from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>
 ${others(p.id)}`,
   bar: buyBar(p.short, p.price),
 });
@@ -156,7 +156,7 @@ page(SET.page, {
     <p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>
   </div>
 </section>
-<section class="dark ask"><h2>Someone’s going to ask about it</h2><p class="lede">All three pieces come from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>`,
+<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">All three pieces come from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>`,
   bar: buyBar(SET.name, SET.price),
 });
 

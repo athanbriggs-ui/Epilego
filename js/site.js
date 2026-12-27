@@ -138,7 +138,10 @@
       put(form.dataset.id, groups.length === 1 ? 'Size ' + picked[0] : PRODUCTS.map((p, i) => `${p.short} ${picked[i]}`).join(', '));
       drawer.showModal();
     });
-    form.addEventListener('change', e => { msg.textContent = ''; mark(e.target.closest('.sizes'), false); });
+    const barText = form === $('.buy') && $('button.bar strong');
+    form.addEventListener('change', e => {
+      if (barText && $$('.sizes', form).every(g => $('input:checked', g))) barText.textContent = 'Add to bag';
+      msg.textContent = ''; mark(e.target.closest('.sizes'), false); });
   });
 
   /* ---------- the print, phrase by phrase ---------- */
@@ -167,10 +170,10 @@
     const start = Math.min(210, innerHeight * .28);
     ribbon.style.height = start + (innerHeight * .94 - start) * Math.min(1, Math.max(0, scrollY / (max || 1))) + 'px';
     if (bar) {
-      const f = $('.btn', setForm).getBoundingClientRect();
+      const f = setForm.getBoundingClientRect(), btn = $('.btn', setForm).getBoundingClientRect();
       const v = verse?.getBoundingClientRect();
       const reading = v && v.top < innerHeight * .6 && v.bottom > innerHeight * .4;
-      const show = innerHeight > 500 && (!verse || scrollY > innerHeight * .8) && !reading && (f.bottom < 0 || f.bottom > innerHeight) && foot.getBoundingClientRect().top > innerHeight;
+      const show = innerHeight > 500 && (!verse || scrollY > innerHeight * .8) && !reading && (btn.bottom < 0 || f.top > innerHeight - 40) && foot.getBoundingClientRect().top > innerHeight;
       bar.classList.toggle('show', show);
       bar.inert = !show;
     }

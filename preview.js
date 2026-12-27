@@ -5,32 +5,42 @@ const fs = require('fs');
 const names = ['index', 'hoodie', 'tee', 'sweats', 'founding-set', 'privacy', 'thank-you', '404'];
 const body = n => fs.readFileSync(n + '.html', 'utf8').match(/<body[^>]*>([\s\S]*?)<script src="js\/products/)[1];
 const title = n => fs.readFileSync(n + '.html', 'utf8').match(/<title>(.*?)<\/title>/)[1];
-const search = 'Preview of the Epilego clothing store website. A visitor browses the black MT 28:19 tee, hoodie and sweats on their own product pages, picks sizes, fills a bag, and reads what each part of the print means. Linen, navy and black, with a cloth ribbon bookmark that grows as you scroll. Also: online shop, streetwear store, pre-order page.';
+const search = 'Preview of the Epilego clothing store website. A visitor browses the black MT 28:19 tee, hoodie and sweats on their own product pages, picks sizes, fills a bag, and reads what each part of the print means. White, black and navy, with a logo page transition and a cloth ribbon bookmark that grows as you scroll. Also: online shop, streetwear store, pre-order page.';
 
 const router = `{
   const pages = [...document.querySelectorAll('template[data-page]')];
   const find = n => pages.find(t => t.dataset.page === n);
-  let now = 'index';
+  let now = 'index', moving = false;
+  const places = {}; // where the reader was on each page, for the Back button
+  try { history.scrollRestoration = 'manual'; } catch {}
+  addEventListener('scroll', () => { places[now] = scrollY; }, { passive: true });
   const show = name => {
     now = name;
     const t = find(name);
     document.title = t.dataset.title;
+    document.getElementById('app').className = name === 'index' ? 'hero-in' : '';
     document.getElementById('app').replaceChildren(t.content.cloneNode(true));
     document.getElementById('site-js')?.remove();
     const s = document.createElement('script');
     s.id = 'site-js'; s.src = 'js/site.js';
     document.body.append(s);
     scrollTo({ top: 0, behavior: 'instant' });
+    const h1 = document.querySelector('h1');
+    h1.tabIndex = -1;
+    h1.focus({ preventScroll: true });
   };
   const route = () => {
+    const before = now, was = { ...places };
     const h = location.hash.slice(1);
-    if (h !== 'index' && find(h)) { if (now !== h) show(h); return; }
+    if (h !== 'index' && find(h)) { if (now !== h) { show(h); if (!moving) scrollTo({ top: was[h] || 0, behavior: 'instant' }); } return; }
     if (now !== 'index' && (!h || h === 'index' || h === 'top' || !document.getElementById(h))) show('index');
+    if (!moving && before !== now) { scrollTo({ top: was.index || 0, behavior: 'instant' }); return; }
     if (h) document.getElementById(h)?.scrollIntoView({ behavior: 'instant' });
   };
   // transition.js calls this to change page behind the cover.
   const parse = href => { const m = href.match(/([\\w-]+)\\.html(?:#([\\w-]+))?$/); return m && find(m[1]) ? m : ['', 'index']; };
   window.epilegoGo = href => {
+    moving = true; setTimeout(() => { moving = false; }, 100);
     const m = parse(href), to = m[2] || (m[1] === 'index' ? 'top' : m[1]);
     document.getElementById('bag')?.close();
     if (location.hash === '#' + to) { route(); if (!m[2]) scrollTo({ top: 0, behavior: 'instant' }); }
