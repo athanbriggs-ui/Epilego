@@ -28,18 +28,19 @@ const router = `{
     if (now !== 'index' && (!h || h === 'index' || h === 'top' || !document.getElementById(h))) show('index');
     if (h) document.getElementById(h)?.scrollIntoView({ behavior: 'instant' });
   };
-  document.addEventListener('click', e => {
-    const m = e.target.closest?.('a[href]')?.href.match(/([\\w-]+)\\.html(?:#([\\w-]+))?$/);
-    if (!m || !find(m[1])) return;
-    e.preventDefault();
-    const to = m[2] || (m[1] === 'index' ? 'top' : m[1]);
+  // transition.js calls this to change page behind the cover.
+  const parse = href => { const m = href.match(/([\\w-]+)\\.html(?:#([\\w-]+))?$/); return m && find(m[1]) ? m : ['', 'index']; };
+  window.epilegoGo = href => {
+    const m = parse(href), to = m[2] || (m[1] === 'index' ? 'top' : m[1]);
     document.getElementById('bag')?.close();
-    if (location.hash === '#' + to) { route(); scrollTo({ top: 0, behavior: 'instant' }); } else location.hash = to;
-  });
+    if (location.hash === '#' + to) { route(); if (!m[2]) scrollTo({ top: 0, behavior: 'instant' }); }
+    else { location.hash = to; route(); }
+  };
+  window.epilegoGo.here = href => parse(href)[1] === now;
   addEventListener('hashchange', route);
   show('index');
   route();
 }`;
 const head = fs.readFileSync('index.html', 'utf8').match(/^[\s\S]*?<\/head>/)[0].replace('</title>', `</title>\n<meta name="claude:search" content="${search}">`);
 fs.mkdirSync('preview', { recursive: true });
-fs.writeFileSync('preview/index.html', `${head}\n<body>\n<div id="app"></div>\n${names.map(n => `<template data-page="${n}" data-title="${title(n)}">${body(n)}</template>`).join('\n')}\n<script src="js/products.js"></script>\n<script>${router}</script>\n</body>\n</html>\n`);
+fs.writeFileSync('preview/index.html', `${head}\n<body>\n<div id="app"></div>\n${names.map(n => `<template data-page="${n}" data-title="${title(n)}">${body(n)}</template>`).join('\n')}\n<script src="js/products.js"></script>\n<script>${router}</script>\n<script src="js/transition.js"></script>\n</body>\n</html>\n`);

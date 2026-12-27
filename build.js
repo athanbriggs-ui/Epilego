@@ -10,7 +10,9 @@ const E = 'M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H2
 const FOLD = 'M50 34V26A8 8 0 0 1 58 18H68V34Z', RIBBON = 'M62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z';
 const mark = dark => `<svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true">${dark
   ? `<path d="${E}" fill="#e3d9c9"/><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/>`
-  : `<path d="${E}" fill="#fff7ee" stroke="#002960" stroke-width="9"/><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#002960" stroke-width="9"/>`}</svg>`;
+  : `<path d="${E}" fill="#fff" stroke="#002960" stroke-width="9"/><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#002960" stroke-width="9"/>`}</svg>`;
+
+const coverMark = `<svg viewBox="14 10 290 398" stroke-linejoin="round"><path d="${E}" fill="#e3d9c9"/><g class="drop"><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/></g></svg>`;
 
 const img = (i, extra = 'loading="lazy"') => `<img src="${i.src}" width="${i.w}" height="${i.h}" alt="${i.alt}" ${extra}>`;
 const sizes = (p, inSet) => `<fieldset class="sizes"><legend${inSet ? '' : ' class="alone"'}>${inSet ? p.short : 'Size'}</legend>${p.sizes.map(s =>
@@ -43,14 +45,16 @@ ${LAUNCHED && index ? '' : '<meta name="robots" content="noindex">\n'}<meta prop
 <meta property="og:image" content="${abs('assets/share.jpg')}">
 <meta property="og:image:alt" content="The black MT 28:19 hoodie beside the words Clothes with meaning">
 <meta name="twitter:card" content="summary_large_image">
-${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${file === 'index.html' ? '' : file}">\n` : ''}<meta name="theme-color" content="#e3d9c9">
+${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${file === 'index.html' ? '' : file}">\n` : ''}<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script>try{if(sessionStorage.getItem("epilego-cover")){sessionStorage.removeItem("epilego-cover");document.documentElement.classList.add("arriving")}}catch{}</script>
 ${head}</head>
 <body${home ? ' class="home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
+<div id="cover" aria-hidden="true">${coverMark}</div>
 <div id="ribbon" aria-hidden="true"></div>
 <header class="top">
   <nav aria-label="Main"><a href="${to('#shop')}">Shop</a><a href="${to('#verse')}">The verse</a><a href="${to('#name')}">The name</a></nav>
@@ -60,7 +64,7 @@ ${head}</head>
 <main id="main">
 ${body}
 </main>
-<footer class="dark foot">
+<footer class="navy foot">
   <a class="logo" href="${home ? '#top' : 'index.html'}" aria-label="Epilego, home">${mark(true)}<span>EPILEGO</span></a>
   ${signup ? `<form id="signup" novalidate>
     <label for="email">Get an email when pre-orders open</label>
@@ -68,7 +72,7 @@ ${body}
     <p class="msg" id="email-msg" role="status"></p>
   </form>` : ''}
   <nav class="links" aria-label="Footer">${PRODUCTS.map(p => `<a href="${p.page}">${p.short}</a>`).join('')}<a href="${SET.page}">Founding set</a><a href="${to('#preorder')}">Pre-orders and refunds</a><a href="${to('#questions')}">Questions</a><a href="privacy.html">Privacy</a></nav>
-  <p class="small">Wear it. Study it. Tell your story. Verses quoted on this site are from the Berean Standard Bible, public domain.</p>
+  <p class="small">Verses quoted on this site are from the Berean Standard Bible, public domain.</p>
 </footer>
 ${bar}
 <dialog id="bag" aria-labelledby="bag-title">
@@ -82,6 +86,7 @@ ${bar}
 </dialog>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
+<script src="js/transition.js"></script>
 </body>
 </html>
 `;
@@ -126,10 +131,10 @@ for (const p of PRODUCTS) page(p.page, {
     <ul class="details">${[...p.details, '100% cotton fabric, ribbing included'].map(d => `<li>${d}</li>`).join('')}</ul>
     ${terms}
     <p><a href="${SET.page}">Get all three for $${SET.price}</a>, $${apart - SET.price} less than buying them apart.</p>
-    <p class="fine">Pictures are mockups. Photos of the real samples will replace them.</p>
+    <p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>
   </div>
 </section>
-<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">This design comes from Matthew 28:18–19. Read what each one means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>
+<section class="dark ask"><h2>Someone’s going to ask about it</h2><p class="lede">This design comes from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>
 ${others(p.id)}`,
   bar: buyBar(p.short, p.price),
 });
@@ -148,10 +153,10 @@ page(SET.page, {
       <button class="btn">Add the set to bag</button><p class="msg" role="status"></p>${when}</form>
     <ul class="details"><li>100% cotton fabric on every piece, ribbing included</li><li>Ships free</li></ul>
     ${terms}
-    <p class="fine">Pictures are mockups. Photos of the real samples will replace them.</p>
+    <p class="fine">Pictures are mockups. Photos of the finished samples will replace them.</p>
   </div>
 </section>
-<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">All three pieces come from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>`,
+<section class="dark ask"><h2>Someone’s going to ask about it</h2><p class="lede">All three pieces come from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>`,
   bar: buyBar(SET.name, SET.price),
 });
 
