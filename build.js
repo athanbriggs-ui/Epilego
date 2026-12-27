@@ -14,19 +14,20 @@ const mark = dark => `<svg viewBox="14 10 290 398" stroke-linejoin="round" aria-
 
 const img = (i, extra = 'loading="lazy"') => `<img src="${i.src}" width="${i.w}" height="${i.h}" alt="${i.alt}" ${extra}>`;
 const sizes = (p, inSet) => `<fieldset class="sizes"><legend${inSet ? '' : ' class="alone"'}>${inSet ? p.short : 'Size'}</legend>${p.sizes.map(s =>
-  `<label><input type="radio" name="${p.id}" value="${s}"><span>${s}</span></label>`).join('')}</fieldset>`;
+  `<label><input type="radio" name="${p.id}" value="${s}"><span>${s}</span></label>`).join('')}<em class="need" hidden>Pick a size</em></fieldset>`;
 const SET_SIZES = PRODUCTS.map(p => sizes(p, true)).join('\n');
 const apart = PRODUCTS.reduce((n, p) => n + p.price, 0);
 
 const schema = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o })}</script>`;
 const abs = p => SITE_URL ? `${SITE_URL}/${p}` : p;
-const productSchema = (name, description, image, price) => schema({
-  '@type': 'Product', name, description, image: abs(image), brand: { '@type': 'Brand', name: 'Epilego' }, material: '100% cotton', color: 'Black',
-  offers: { '@type': 'Offer', price, priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
+const crumbSchema = (name, file) => schema({ '@type': 'BreadcrumbList', itemListElement: [['Home', ''], ['MT 28:19 set', '#shop'], [name, file]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(u) })) });
+const productSchema = (name, description, image, price, file) => (SITE_URL ? crumbSchema(name, file) + '\n' : '') + schema({
+  '@type': 'Product', name, description, image: abs(image), brand: { '@type': 'Brand', name: 'Epilego' }, material: 'Cotton', color: 'Black',
+  offers: { '@type': 'Offer', url: abs(file), availabilityStarts: '2027-01-02', price, priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
 });
 const crumbs = (name) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#shop">MT 28:19 set</a></li><li aria-current="page">${name}</li></ol></nav>`;
 
-function page(file, { title, desc, body, head = '', bar = '', index = true, home = false, js = true }) {
+function page(file, { title, desc, body, head = '', bar = '', index = true, home = false, signup = true }) {
   const to = h => home ? h : 'index.html' + h;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -61,97 +62,102 @@ ${body}
 </main>
 <footer class="dark foot">
   <a class="logo" href="${home ? '#top' : 'index.html'}" aria-label="Epilego, home">${mark(true)}<span>EPILEGO</span></a>
-  <form id="signup" novalidate>
+  ${signup ? `<form id="signup" novalidate>
     <label for="email">Get an email when pre-orders open</label>
     <div class="field"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-msg"><button class="btn">Email me</button></div>
     <p class="msg" id="email-msg" role="status"></p>
-  </form>
+  </form>` : ''}
   <nav class="links" aria-label="Footer">${PRODUCTS.map(p => `<a href="${p.page}">${p.short}</a>`).join('')}<a href="${SET.page}">Founding set</a><a href="${to('#preorder')}">Pre-orders and refunds</a><a href="${to('#questions')}">Questions</a><a href="privacy.html">Privacy</a></nav>
-  <p class="small">Wear it. Study it. Tell your story. Scripture from the Berean Standard Bible, public domain.</p>
+  <p class="small">Wear it. Study it. Tell your story. Verses quoted on this site are from the Berean Standard Bible, public domain.</p>
 </footer>
 ${bar}
 <dialog id="bag" aria-labelledby="bag-title">
   <div class="bag-top"><h2 id="bag-title">Your bag</h2><button id="bag-close" type="button">Close</button></div>
+  <p id="bag-note" role="status"></p>
   <div id="bag-empty"><p>Your bag is empty. The Founding set is all three pieces for $${SET.price}.</p><a class="btn" href="${SET.page}">See the Founding set</a></div>
   <ul id="bag-items"></ul>
-  <p id="bag-note" role="status"></p>
   <div id="bag-foot"><p class="total"><span>Total</span><span id="bag-total"></span></p><p id="bag-ship"></p>
-    <button class="btn" type="button" disabled>Check out</button>
-    <p class="fine">Checkout isn’t open yet. It turns on when the store moves to Shopify.</p></div>
+    <button class="btn" type="button" disabled>Check out from January 2</button>
+    <p class="fine">Pre-orders open January 2. Your bag stays saved on this device until then.${signup ? ' <a id="bag-email" href="#signup">Email me when they open</a>' : ''}</p></div>
 </dialog>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
 `;
-  fs.writeFileSync(file, html);
+  // The 404 page can be served at any address, so its links must be absolute.
+  fs.writeFileSync(file, file === '404.html' && SITE_URL ? html.replace(/(href|src)="(?!https?:|#)/g, `$1="${SITE_URL}/`) : html);
 }
 
 /* ---------- home ---------- */
-const PIECES = `<ul class="pieces">${PRODUCTS.map(p => `
-    <li><a href="${p.page}"><span class="panel">${img(p[p.show])}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span><span class="blurb">${p.blurb}</span></a></li>`).join('')}
+const PIECES = `<ul class="pieces">${PRODUCTS.map((p, i) => `
+    <li><a href="${p.page}"><span class="panel${i ? '' : ' two'}">${img(p[p.show])}${i ? '' : img(p.front)}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span><span class="blurb">${p.blurb}</span></a></li>`).join('')}
   </ul>`;
 page('index.html', {
   home: true, title: 'Epilego | Clothes with meaning',
   desc: 'The MT 28:19 set: a black cotton tee, hoodie and sweats built on one verse, with the scripture explained in every order.',
   head: schema({ '@type': 'Organization', name: 'Epilego', description: 'Clothes with meaning.', logo: abs('assets/touch-icon.png'), ...(SITE_URL && { url: SITE_URL }) }) + '\n',
   body: read('src/home.html').replace('{{PRINT}}', () => read('src/print.svg.html')).replace('{{PIECES}}', PIECES).replace('{{SET_SIZES}}', SET_SIZES),
-  bar: `<a class="bar" id="bar" href="#shop"><span>Founding set, $${SET.price}</span><strong>Choose sizes</strong></a>`,
+  bar: `<a class="bar" id="bar" href="#set-sizes"><span>Founding set, $${SET.price}</span><strong>Choose sizes</strong></a>`,
 });
 
 /* ---------- products ---------- */
+const when = '<p class="fine">Pre-orders run January 2 to 8. You can fill your bag now. <a href="index.html#fit">Sizes and fit</a></p>';
+const buyBar = (name, price) => `<button class="bar" id="bar" type="button"><span>${name}, $${price}</span><strong>Add to bag</strong></button>`;
 const terms = `<div class="terms">
-      <p>Every order includes the exegesis, with room for your testimony.</p>
-      <p>This is a pre-order, open January 2 to 8. If we don’t reach our $5,100 goal, you’re refunded in full. <a href="index.html#preorder">How pre-orders work</a></p>
+      <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
+      <p>If we don’t reach our $5,100 goal, you’re refunded in full. <a href="index.html#preorder">How pre-orders work</a></p>
     </div>`;
 const others = id => `<section class="more"><h2>The rest of the set</h2><ul class="row">${PRODUCTS.filter(p => p.id !== id).map(p =>
   `<li><a href="${p.page}"><span class="panel">${img(p[p.show])}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span></a></li>`).join('')}</ul></section>`;
 
 for (const p of PRODUCTS) page(p.page, {
-  title: `${p.name} | Epilego`, desc: `${p.blurb} 100% cotton, $${p.price}. Built on Matthew 28:19, with the verse explained in every order.`,
-  head: productSchema(p.name, p.blurb, p[p.show].src, p.price) + '\n',
+  title: `${p.name} | Epilego`, desc: `${p.blurb} Cotton, $${p.price}. Built on Matthew 28:19, with the verse explained in every order.`,
+  head: productSchema(p.name, p.blurb, p[p.show].src, p.price, p.page) + '\n',
   body: `<section class="item">
   ${crumbs(p.short)}
-  <div class="pics">${[p.show, p.show === 'back' ? 'front' : 'back'].map((v, i) => `<figure class="panel">${img(p[v], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption>${v === 'front' ? 'Front' : 'Back'}</figcaption></figure>`).join('')}</div>
+  <div class="pics" tabindex="0" role="group" aria-label="Pictures">${[p.show, p.show === 'back' ? 'front' : 'back'].map((v, i) => `<figure class="panel">${img(p[v], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption>${v === 'front' ? 'Front' : 'Back'}</figcaption></figure>`).join('')}</div>
   <div class="info">
     <h1>${p.name}</h1>
     <p class="price">$${p.price}</p>
     <p>${p.blurb}</p>
     <form class="buy" data-id="${p.id}" novalidate>${sizes(p)}
-      <button class="btn">Add to bag</button><p class="msg" role="status"></p></form>
-    <ul class="details">${[...p.details, '100% cotton, including the rib and trim'].map(d => `<li>${d}</li>`).join('')}</ul>
+      <button class="btn">Add to bag</button><p class="msg" role="status"></p>${when}</form>
+    <ul class="details">${[...p.details, '100% cotton fabric, ribbing included'].map(d => `<li>${d}</li>`).join('')}</ul>
     ${terms}
     <p><a href="${SET.page}">Get all three for $${SET.price}</a>, $${apart - SET.price} less than buying them apart.</p>
     <p class="fine">Pictures are mockups. Photos of the real samples will replace them.</p>
   </div>
 </section>
-<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">Every part of this design comes from Matthew 28:19. Read what each one means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>
+<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">This design comes from Matthew 28:18–19. Read what each one means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>
 ${others(p.id)}`,
+  bar: buyBar(p.short, p.price),
 });
 
 page(SET.page, {
-  title: 'Founding set | Epilego', desc: `The MT 28:19 tee, hoodie and sweats together for $${SET.price}. ${SET.count} sets, 100% cotton, with the verse explained in every order.`,
-  head: productSchema(SET.name, 'The MT 28:19 tee, hoodie and sweats together.', 'assets/share.jpg', SET.price) + '\n',
+  title: 'Founding set | Epilego', desc: `The MT 28:19 tee, hoodie and sweats together for $${SET.price}. ${SET.count} sets in cotton, with the verse explained in every order.`,
+  head: productSchema(SET.name, 'The MT 28:19 tee, hoodie and sweats together.', 'assets/share.jpg', SET.price, SET.page) + '\n',
   body: `<section class="item">
   ${crumbs('Founding set')}
-  <div class="pics">${PRODUCTS.map((p, i) => `<figure class="panel">${img(p[p.show], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption><a href="${p.page}">${p.short}</a></figcaption></figure>`).join('')}</div>
+  <div class="pics" tabindex="0" role="group" aria-label="Pictures">${PRODUCTS.map((p, i) => `<figure class="panel">${img(p[p.show], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption><a href="${p.page}">${p.short}</a></figcaption></figure>`).join('')}</div>
   <div class="info">
     <h1>Founding set</h1>
     <p class="price">$${SET.price} <s><span class="sr">Bought apart: </span>$${apart}</s></p>
-    <p>The hoodie, tee and sweats together. We’re making ${SET.count}.</p>
+    <p>The hoodie, tee and sweats together. We’re making ${SET.count} sets.</p>
     <form class="buy" data-id="${SET.id}" novalidate>${SET_SIZES}
-      <button class="btn">Add the set to bag</button><p class="msg" role="status"></p></form>
-    <ul class="details"><li>100% cotton on every piece, including the rib and trim</li><li>Ships free</li></ul>
+      <button class="btn">Add the set to bag</button><p class="msg" role="status"></p>${when}</form>
+    <ul class="details"><li>100% cotton fabric on every piece, ribbing included</li><li>Ships free</li></ul>
     ${terms}
     <p class="fine">Pictures are mockups. Photos of the real samples will replace them.</p>
   </div>
 </section>
-<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">All three pieces come from Matthew 28:19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>`,
+<section class="navy ask"><h2>Someone’s going to ask about it</h2><p class="lede">All three pieces come from Matthew 28:18–19. Read what each part means before they do.</p><a class="btn light" href="index.html#verse">Read the verse</a></section>`,
+  bar: buyBar(SET.name, SET.price),
 });
 
 /* ---------- small pages ---------- */
 page('thank-you.html', {
-  title: 'You’re on the list | Epilego', desc: 'You’ll get an email when Epilego pre-orders open.', index: false,
+  title: 'You’re on the list | Epilego', desc: 'You’ll get an email when Epilego pre-orders open.', index: false, signup: false,
   body: `<section class="plain"><h1>You’re on the list</h1><p class="lede">We’ll email you when pre-orders open on January 2. Until then, read the verse the whole set is built on.</p><a class="btn" href="index.html#verse">Read the verse</a></section>`,
 });
 page('404.html', {
@@ -171,4 +177,5 @@ page('privacy.html', {
 const files = ['index.html', SET.page, ...PRODUCTS.map(p => p.page), 'privacy.html'];
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
 if (SITE_URL) fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${files.map(f => `<url><loc>${SITE_URL}/${f === 'index.html' ? '' : f}</loc></url>`).join('')}</urlset>\n`);
+if (!SITE_URL) console.warn('SITE_URL is empty: link previews have no picture and there is no sitemap. Set it before launch.');
 console.log('built', files.length + 2, 'pages');

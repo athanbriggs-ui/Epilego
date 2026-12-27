@@ -2,6 +2,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const money = n => '$' + n;
+  const ROOT = new URL('..', document.currentScript.src);
 
   /* ---------- bag (kept in this browser only) ---------- */
   const KEY = 'epilego-bag', MAX = 10;
@@ -38,7 +39,7 @@
       const li = document.createElement('li'), p = item(l.id);
       li.innerHTML = '<div><a></a><span class="opt"></span></div><span class="line"></span><div class="qty"><button type="button" data-d="-1">−</button><span></span><button type="button" data-d="1">+</button></div><button type="button" class="remove">Remove</button>';
       $('a', li).textContent = p.name;
-      $('a', li).href = p.page;
+      $('a', li).href = new URL(p.page, ROOT);
       $('.opt', li).textContent = l.size;
       $('.line', li).textContent = money(p.price * l.qty);
       $('.qty span', li).textContent = l.qty;
@@ -70,8 +71,22 @@
 
   const put = (id, size) => {
     const l = bag.find(x => x.id === id && x.size === size);
-    if (l) l.qty = Math.min(MAX, l.qty + 1); else bag.push({ id, size, qty: 1 });
+    if (l && l.qty >= MAX) say(`${MAX} is the most you can add of one size.`);
+    else if (l) l.qty++; else bag.push({ id, size, qty: 1 });
     draw();
+  };
+
+  let removed = [];
+  const offerUndo = () => {
+    note.textContent = '';
+    if (!removed.length) return;
+    say(`Removed ${item(removed.at(-1)[1].id).name}.`, 'Undo', () => {
+      const [i, l] = removed.pop();
+      bag.splice(i, 0, l);
+      offerUndo();
+      draw();
+      ($('button', note) || $('#bag-close')).focus();
+    });
   };
 
   $('#bag-items').addEventListener('click', e => {
@@ -80,18 +95,21 @@
     const i = +b.closest('li').dataset.i, l = bag[i];
     note.textContent = '';
     if (b.dataset.d) {
+      removed = [];
       l.qty = Math.min(MAX, Math.max(1, l.qty + +b.dataset.d));
       draw();
       const again = $(`#bag-items li:nth-child(${i + 1}) [data-d="${b.dataset.d}"]`);
       (again.disabled ? $(`#bag-items li:nth-child(${i + 1}) [data-d="${-b.dataset.d}"]`) : again).focus();
     } else {
       bag.splice(i, 1);
-      say(`Removed ${item(l.id).name}.`, 'Undo', () => { bag.splice(i, 0, l); note.textContent = ''; draw(); $('#bag-close').focus(); });
+      removed.push([i, l]);
+      offerUndo();
       draw();
       $('button', note).focus();
     }
   });
-  $('#bag-open').addEventListener('click', () => { note.textContent = ''; bag = load(); draw(); drawer.showModal(); });
+  $('#bag-open').addEventListener('click', () => { removed = []; note.textContent = ''; bag = load(); draw(); drawer.showModal(); });
+  $('#bag-email')?.addEventListener('click', e => { e.preventDefault(); drawer.close(); $('#email').focus(); $('#signup').scrollIntoView({ block: 'center' }); });
   $('#bag-close').addEventListener('click', () => drawer.close());
   drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
   addEventListener('storage', e => { if (e.key === KEY) { bag = load(); draw(); } });
@@ -100,23 +118,27 @@
   /* ---------- choosing sizes ---------- */
   $$('.buy').forEach(form => {
     const msg = $('.msg', form);
+    const mark = (g, bad) => { g.classList.toggle('bad', bad); $('.need', g).hidden = !bad; $$('input', g).forEach(i => bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); };
     form.addEventListener('submit', e => {
       e.preventDefault();
       const groups = $$('.sizes', form);
       const picked = groups.map(g => $('input:checked', g)?.value);
       const missing = groups.filter((g, i) => !picked[i]);
+      groups.forEach(g => mark(g, missing.includes(g)));
       if (missing.length) {
         const names = missing.map(g => $('legend', g).textContent.toLowerCase());
         msg.textContent = groups.length === 1 ? 'Pick a size first.' : `Pick a size for the ${new Intl.ListFormat('en').format(names)}.`;
-        $('input', missing[0]).focus();
+        $('input', missing[0]).focus({ preventScroll: true });
+        form.scrollIntoView({ block: 'center' });
         return;
       }
+      removed = [];
       note.textContent = '';
       bag = load();
       put(form.dataset.id, groups.length === 1 ? 'Size ' + picked[0] : PRODUCTS.map((p, i) => `${p.short} ${picked[i]}`).join(', '));
       drawer.showModal();
     });
-    form.addEventListener('change', () => { msg.textContent = ''; });
+    form.addEventListener('change', e => { msg.textContent = ''; mark(e.target.closest('.sizes'), false); });
   });
 
   /* ---------- the print, phrase by phrase ---------- */
@@ -136,7 +158,8 @@
   };
 
   /* ---------- the ribbon marks your place ---------- */
-  const ribbon = $('#ribbon'), bar = $('#bar'), setForm = $('.set .buy'), foot = $('.foot');
+  const ribbon = $('#ribbon'), bar = $('#bar'), setForm = $('.buy'), foot = $('.foot'), verse = $('#verse');
+  if (bar?.type === 'button') bar.addEventListener('click', () => setForm.requestSubmit());
   let queued = false;
   const onScroll = () => {
     queued = false;
@@ -144,8 +167,10 @@
     const start = Math.min(210, innerHeight * .28);
     ribbon.style.height = start + (innerHeight * .94 - start) * Math.min(1, Math.max(0, scrollY / (max || 1))) + 'px';
     if (bar) {
-      const f = setForm.getBoundingClientRect();
-      const show = scrollY > innerHeight * .8 && (f.bottom < 0 || f.top > innerHeight) && foot.getBoundingClientRect().top > innerHeight;
+      const f = $('.btn', setForm).getBoundingClientRect();
+      const v = verse?.getBoundingClientRect();
+      const reading = v && v.top < innerHeight * .6 && v.bottom > innerHeight * .4;
+      const show = innerHeight > 500 && (!verse || scrollY > innerHeight * .8) && !reading && (f.bottom < 0 || f.bottom > innerHeight) && foot.getBoundingClientRect().top > innerHeight;
       bar.classList.toggle('show', show);
       bar.inert = !show;
     }
@@ -157,11 +182,11 @@
   onScroll();
 
   /* ---------- email sign-up ---------- */
-  $('#signup').addEventListener('submit', async e => {
+  $('#signup')?.addEventListener('submit', async e => {
     e.preventDefault();
     const form = e.target, msg = $('.msg', form), email = $('#email'), btn = $('.btn', form);
     const bad = !email.value.trim() ? 'Type your email address first.' : !email.checkValidity() ? 'That email looks incomplete. It needs an @ and a domain, like you@example.com.' : '';
-    email.toggleAttribute('aria-invalid', !!bad);
+    bad ? email.setAttribute('aria-invalid', 'true') : email.removeAttribute('aria-invalid');
     msg.textContent = bad;
     if (bad) return email.focus();
     if (!SIGNUP_URL) { msg.textContent = 'Sign-ups aren’t connected in this preview. Your email wasn’t saved.'; return; }
@@ -169,7 +194,7 @@
     try {
       const r = await fetch(SIGNUP_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value.trim() }) });
       if (!r.ok) throw 0;
-      location.href = 'thank-you.html';
+      location.href = new URL('thank-you.html', ROOT);
     } catch {
       msg.textContent = 'We couldn’t add you just now. Check your connection and try again.';
       btn.disabled = false; btn.textContent = 'Email me';
