@@ -32,7 +32,7 @@ const FREE_SHIPPING_OVER = 60;
 const MIN_PIECES = 2; // pre-orders are sets of two or three pieces; the Founding set counts as three
 
 // The code the opening pop-up gives out. Anyone can read it in this file, so the store must enforce any limits.
-const FOUNDER_CODE = 'FOUNDERS';
+const FOUNDER_CODE = 'FOUNDER27';
 
 // Where the email sign-up and the pop-up send addresses and numbers. Empty = not connected.
 const SIGNUP_URL = '';

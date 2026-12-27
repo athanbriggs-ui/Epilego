@@ -66,7 +66,7 @@
         "type": "text",
         "id": "founder_code",
         "label": "Code",
-        "default": "FOUNDERS",
+        "default": "FOUNDER27",
         "info": "Must match a discount code you create under Discounts. Leave it empty to hide the pop-up."
       },
       {
