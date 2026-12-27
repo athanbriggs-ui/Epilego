@@ -1,5 +1,5 @@
 // The clothes in 3D. Each piece is a hollow shape built from its front and back pictures (clothes.bin), wearing those pictures.
-// window.clothes(ring) resolves to { turn(d), spin(on), at } or to null when 3D isn't available, and then the plain pictures stay.
+// window.clothes(ring) resolves to { turn(d), spin(on), look(angle), ... } or to null when 3D isn't available, and then the plain pictures stay.
 window.clothes = async (ring, onturn, onlost) => {
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
@@ -52,6 +52,7 @@ window.clothes = async (ring, onturn, onlost) => {
 
   let items = [], at = 0, pos = 0, spinning = !still.matches, W, H, k, seen = false, raf = 0, last = 0, drag = null, dirty = true;
   const n = list.length, faces = list.map((_, i) => i ? (i === 1 ? -.42 : .42) : 0), push = list.map(() => 0);
+  let goal = null; // the angle a Front or Back button asked for
   const front = () => ((at % n) + n) % n;
   const alone = () => W < 700; // on a phone only the front piece turns, to go easy on the battery
   const size = () => {
@@ -60,9 +61,9 @@ window.clothes = async (ring, onturn, onlost) => {
   };
   const draw = () => {
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const phone = W < 700, cam = 2.6 * H, big = Math.min(H * .8, W * (phone ? .8 : .39)), rx = phone ? W * .82 : W * .4;
+    const phone = W < 700, cam = 2.6 * H, big = n < 2 ? Math.min(H * .98, W * .9) : Math.min(H * .8, W * (phone ? .8 : .39)), rx = phone ? W * .82 : W * .4;
     items = list.map((p, i) => {
-      const t = (i - pos) * TAU / n, tall = p.id === 'sweats', s = tall ? Math.min(big / (p.h * .86), H * .8 / p.h) : big / (p.w * .97), z = (Math.cos(t) - 1) * H * .62;
+      const t = (i - pos) * TAU / n, tall = p.id === 'sweats', s = tall ? Math.min(big / (p.h * .86), H * (n < 2 ? .88 : .8) / p.h) : big / (p.w * .97), z = (Math.cos(t) - 1) * H * .62;
       return { p, i, x: Math.sin(t) * rx, y: H * (tall ? .012 : .035), z, s, back: Math.cos(t) };
     }).sort((a, b) => a.z - b.z);
     gl.disable(gl.DEPTH_TEST); gl.useProgram(shade.p); gl.uniform2f(shade.view, W, H);
@@ -82,6 +83,11 @@ window.clothes = async (ring, onturn, onlost) => {
     if (Math.abs(at - pos) > .0005) { pos = still.matches ? at : pos + (at - pos) * (1 - Math.exp(-dt * 5)); more = true; } else pos = at;
     faces.forEach((f, i) => {
       if (drag && i === front()) return;
+      if (goal !== null && i === front()) {
+        faces[i] = still.matches ? goal : f + (goal - f) * (1 - Math.exp(-dt * 5));
+        if (Math.abs(goal - faces[i]) < .002) { faces[i] = goal; goal = null; } else more = true;
+        return;
+      }
       if (Math.abs(push[i]) > .01) { faces[i] += push[i] * dt; push[i] *= Math.exp(-dt * 2.6); more = true; }
       // slower while the front or back faces the reader, quicker past the sides
       if (spinning && (i === front() || !alone())) { faces[i] += dt * (.62 - .34 * Math.cos(2 * f)) * (i === front() ? 1 : .6); more = true; }
@@ -92,15 +98,15 @@ window.clothes = async (ring, onturn, onlost) => {
   addEventListener('close', () => go(), true);
   // which piece is under the pointer, the nearest one first
   const hit = (x, y) => [...items].reverse().find(o => { const m = 2.6 * H / (2.6 * H - o.z); return Math.abs(x - W / 2 - o.x * m) < Math.max(.3, Math.abs(Math.cos(faces[o.i]))) * o.p.w * o.s * m / 2 && Math.abs(H / 2 - y - o.y * m) < o.p.h * o.s * m / 2; })?.i;
-  const turn = d => { at += d; if (d) { const i = front(); faces[i] = -.55 * d; push[i] = 0; } go(); };
+  const turn = d => { goal = null; at += d; if (d) { const i = front(); faces[i] = -.55 * d; push[i] = 0; } go(); };
 
   cv.className = 'three'; cv.setAttribute('role', 'img'); ring.after(cv); ring.parentNode.classList.add('live');
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, x0: e.clientX, v: 0, t: e.timeStamp }; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (!drag) return; const d = (e.clientX - drag.x) * 5 / Math.min(W, 700), dt = Math.max(8, e.timeStamp - drag.t) / 1000; faces[front()] += d; drag.v = drag.v * .5 + d / dt * .5; drag.x = e.clientX; drag.t = e.timeStamp; go(); });
+  cv.addEventListener('pointerdown', e => { goal = null; drag = { x: e.clientX, x0: e.clientX, v: 0, t: e.timeStamp }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; const d = (e.clientX - drag.x) * 5 / Math.min(W, 700), dt = Math.max(8, e.timeStamp - drag.t) / 1000; faces[front()] += d; if (Math.abs(e.clientX - drag.x0) > 6) cv.dispatchEvent(new Event('turned')); drag.v = drag.v * .5 + d / dt * .5; drag.x = e.clientX; drag.t = e.timeStamp; go(); });
   const drop = e => { if (!drag) return; const moved = Math.abs(e.clientX - drag.x0), r = cv.getBoundingClientRect(), i = hit(e.clientX - r.left, e.clientY - r.top); if (e.type === 'pointerup' && moved < 6) { if (i === front()) { if (!still.matches) push[i] = 3; } else if (i !== undefined) onturn((i - front() + n) % n === 1 ? 1 : -1); } else if (!still.matches && e.timeStamp - drag.t < 80) push[front()] = Math.max(-7, Math.min(7, drag.v)); drag = null; go(); };
   cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
   new ResizeObserver(size).observe(ring.parentNode);
   new IntersectionObserver(e => { seen = e[0].isIntersecting; go(); }, { rootMargin: '100px' }).observe(cv);
   cv.addEventListener('webglcontextlost', () => { cv.remove(); ring.parentNode.classList.remove('live'); seen = false; onlost(); });
-  return { turn, spin: on => { spinning = on; go(); }, get spinning() { return spinning; }, label: s => cv.setAttribute('aria-label', s), pose: (i, f) => { faces[i] = f; draw(); } };
+  return { turn, spin: on => { spinning = on; if (on) goal = null; go(); }, look: a => { const f = faces[front()], T = Math.PI * 2; spinning = false; push[front()] = 0; goal = a + Math.round((f - a) / T) * T; go(); }, canvas: cv, get spinning() { return spinning; }, label: s => cv.setAttribute('aria-label', s), pose: (i, f) => { faces[i] = f; draw(); } };
 };
