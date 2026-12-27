@@ -7,6 +7,8 @@ const body = n => fs.readFileSync(n + '.html', 'utf8').match(/<body[^>]*>([\s\S]
 const title = n => fs.readFileSync(n + '.html', 'utf8').match(/<title>(.*?)<\/title>/)[1];
 const search = 'Preview of the Epilego clothing store website. A visitor browses the black MT 28:19 tee, hoodie and sweats on their own product pages, picks sizes, fills a bag, and reads what each part of the print means. White, black and navy, with a logo page transition and a cloth ribbon bookmark that grows as you scroll. Also: online shop, streetwear store, pre-order page.';
 
+const motion = ['vendor/gsap.min', 'vendor/ScrollTrigger.min', ...['press', 'bag', 'light-words', 'scramble', 'magnetic', 'magnifier'].map(m => 'motion/' + m)].map(f => `<script src="js/${f}.js"></script>`).join('\n');
+
 const router = `{
   const pages = [...document.querySelectorAll('template[data-page]')];
   const find = n => pages.find(t => t.dataset.page === n);
@@ -23,6 +25,7 @@ const router = `{
     document.getElementById('site-js')?.remove();
     const s = document.createElement('script');
     s.id = 'site-js'; s.src = 'js/site.js';
+    s.onload = () => dispatchEvent(new Event('epilego:page'));
     document.body.append(s);
     scrollTo({ top: 0, behavior: 'instant' });
     const h1 = document.querySelector('h1');
@@ -54,4 +57,4 @@ const router = `{
 }`;
 const head = fs.readFileSync('index.html', 'utf8').match(/^[\s\S]*?<\/head>/)[0].replace('</title>', `</title>\n<meta name="claude:search" content="${search}">`);
 fs.mkdirSync('preview', { recursive: true });
-fs.writeFileSync('preview/index.html', `${head}\n<body>\n<div id="app"></div>\n${names.map(n => `<template data-page="${n}" data-title="${title(n)}">${body(n)}</template>`).join('\n')}\n<script src="js/products.js"></script>\n<script>${router}</script>\n<script src="js/transition.js"></script>\n</body>\n</html>\n`);
+fs.writeFileSync('preview/index.html', `${head}\n<body>\n<div id="app"></div>\n${names.map(n => `<template data-page="${n}" data-title="${title(n)}">${body(n)}</template>`).join('\n')}\n<script src="js/products.js"></script>\n<script>${router}</script>\n<script src="js/transition.js"></script>\n${motion}\n</body>\n</html>\n`);

@@ -118,11 +118,13 @@
   draw();
 
   /* ---------- choosing sizes ---------- */
+  let adding = false;
   $$('.buy').forEach(form => {
     const msg = $('.msg', form);
     const mark = (g, bad) => { g.classList.toggle('bad', bad); $('.need', g).hidden = !bad; $$('input', g).forEach(i => bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); };
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (adding) return;
       const groups = $$('.sizes', form);
       const picked = groups.map(g => $('input:checked', g)?.value);
       const missing = groups.filter((g, i) => !picked[i]);
@@ -138,7 +140,9 @@
       note.textContent = '';
       bag = load();
       put(form.dataset.id, groups.length === 1 ? 'Size ' + picked[0] : PRODUCTS.map((p, i) => `${p.short} ${picked[i]}`).join(', '));
-      drawer.showModal();
+      const open = () => { adding = false; if (!drawer.open) drawer.showModal(); };
+      adding = true;
+      window.epilegoFly ? epilegoFly(form, open) : open(); // js/motion/bag.js: the piece flies into the bag first
     });
     const barText = form === $('.buy') && $('button.bar strong');
     form.addEventListener('change', e => {
@@ -170,7 +174,8 @@
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const start = Math.min(210, innerHeight * .28);
-    ribbon.style.height = start + (innerHeight * .94 - start) * Math.min(1, Math.max(0, scrollY / (max || 1))) + 'px';
+    const full = ribbon.offsetHeight, out = start + (innerHeight * .94 - start) * Math.min(1, Math.max(0, scrollY / (max || 1)));
+    ribbon.style.setProperty('--up', full - out + 'px'); // how much of the cloth is still above the screen
     if (bar) {
       const f = setForm.getBoundingClientRect(), btn = $('.btn', setForm).getBoundingClientRect();
       const v = verse?.getBoundingClientRect();
@@ -213,7 +218,7 @@
     const store = (box, key, val) => { try { return val ? window[box].setItem(key, val) : window[box].getItem(key); } catch { return null; } };
     const input = $('#founder-contact'), msg = $('#founder-msg'), code = $('#founder-code'), done = $('#founder-done'), form = $('form', pop), list = $('ol', pop), cloth = $('.cloth', pop);
     list.replaceChildren(...[...FOUNDER_CODE].map(() => document.createElement('li')));
-    code.style.setProperty('--n', FOUNDER_CODE.length);
+    cloth.style.setProperty('--n', FOUNDER_CODE.length);
 
     // The ribbon moves one letter at a time, so a pasted or autofilled address still reveals slowly.
     let shown = 0, want = 0, timer;

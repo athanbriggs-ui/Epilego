@@ -37,13 +37,13 @@ section{padding-block:clamp(72px,10vw,136px)}
 .scripture{font:italic 400 clamp(1.375rem,2.2vw,1.75rem)/1.4 var(--serif)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border:0;border-radius:var(--radius);background:var(--navy);color:var(--page);font-weight:600;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .15s}
 .btn:hover{background:#013b88}
-.btn:disabled{background:#dcdcdf;color:var(--stone);cursor:not-allowed}
+.btn:disabled,.btn[aria-disabled=true]{background:#dcdcdf;color:var(--stone);cursor:not-allowed}
 .msg{min-height:1.55em;font-size:0.9375rem;color:var(--error)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--page);padding:10px 14px}
 
 /* ribbon */
-#ribbon{position:fixed;z-index:10;top:0;right:clamp(12px,4vw,64px);width:clamp(22px,5vw,68px);pointer-events:none;
+#ribbon{position:fixed;z-index:10;top:0;right:clamp(12px,4vw,64px);width:clamp(22px,5vw,68px);height:96vh;translate:0 calc(-1*var(--up,68vh));pointer-events:none;
   filter:drop-shadow(1px 0 var(--metal)) drop-shadow(-1px 0 var(--metal)) drop-shadow(0 1px var(--metal))} /* thin edge keeps it visible on black and navy */
 #ribbon::before{content:"";position:absolute;inset:0;background:var(--navy) url(../assets/img/ribbon-cloth.webp) 50% 0/300px;
   clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - clamp(12px,2.8vw,38px)),0 100%)}
@@ -166,7 +166,7 @@ footer.foot .logo{justify-self:start;font-size:1.625rem;gap:12px}footer.foot .lo
 .pics figure{margin:0;padding:7% 9% 60px;min-height:0}
 .pics img{width:auto;max-height:620px}
 figcaption{position:absolute;left:var(--s4);bottom:var(--s3);font-weight:500}
-.info{position:sticky;top:var(--s5)}
+.info{position:sticky;top:72px}
 .info h1{font-size:clamp(2rem,3.6vw,3rem);letter-spacing:.01em;text-transform:none;line-height:1.06}
 .info .price{margin:var(--s1) 0 var(--s3);font-size:1.5rem}
 .details{margin-top:var(--s3);border-top:1px solid var(--line)}.details li{padding-block:10px;border-bottom:1px solid var(--line)}
@@ -279,8 +279,8 @@ html.arriving,html.covering{scroll-behavior:auto}
 @keyframes lift{from{transform:none}to{transform:translateY(-101%)}}
 
 /* the one hero moment: the ribbon falls into the page and settles */
-.home #ribbon,.hero-in #ribbon{transform-origin:50% 0;animation:fall 1.5s .25s both}
-@keyframes fall{0%{transform:translateY(-104%);animation-timing-function:cubic-bezier(.4,0,.5,1)}42%{transform:none;animation-timing-function:ease-out}56%{transform:scaleY(1.07) rotate(1.6deg)}72%{transform:rotate(-1deg)}86%{transform:rotate(.5deg)}100%{transform:none}}
+.home #ribbon,.hero-in #ribbon{transform-origin:50% var(--up,68vh);animation:fall 1.5s .25s both}
+@keyframes fall{0%{transform:translateY(-34%);animation-timing-function:cubic-bezier(.4,0,.5,1)}42%{transform:none;animation-timing-function:ease-out}56%{transform:scaleY(1.07) rotate(1.6deg)}72%{transform:rotate(-1deg)}86%{transform:rotate(.5deg)}100%{transform:none}}
 .home.arriving #ribbon,.arriving .home #ribbon,.arriving .hero-in #ribbon{animation-delay:.5s}
 @media(prefers-reduced-motion:reduce){#cover{display:none}#ribbon{animation:none!important}}
 
@@ -299,7 +299,7 @@ html.arriving,html.covering{scroll-behavior:auto}
 #founder-done{margin-top:20px}#founder-done~.msg{color:var(--ink)}#founder form:not([hidden])~.msg{color:var(--error)}
 .code{margin-bottom:14px;padding:12px 0;border-block:1px solid var(--line);font-weight:800;font-size:clamp(1.6rem,6.4vw,2.3rem);line-height:1.1;letter-spacing:.06em;color:var(--navy);-webkit-user-select:all;user-select:all;outline:0}
 .tape{position:relative;width:clamp(48px,14vw,76px);filter:drop-shadow(5px 8px 7px rgb(0 0 0/.28))}
-.cloth{position:absolute;inset:0 0 auto;height:calc(46px + var(--step)*var(--shown,0) + 26px);background:var(--navy) url(../assets/img/ribbon-cloth.webp) 50% 0/300px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 20px),0 100%);transition:height .42s cubic-bezier(.3,1.35,.5,1)}
+.cloth{position:absolute;inset:-60px 0 auto;height:calc(132px + var(--step)*var(--n,8));transform:translateY(calc(var(--step)*(var(--shown,0) - var(--n,8))));background:var(--navy) url(../assets/img/ribbon-cloth.webp) 50% 0/300px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 20px),0 100%);transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
 .tape ol{position:absolute;inset:34px 0 auto}
 .tape li{height:var(--step);display:grid;place-items:center;font-weight:800;font-size:calc(var(--step)*.86);line-height:1;color:#fff;opacity:0;transform:translateY(-14px)}
 .tape li.on{opacity:1;transform:none;transition:opacity .25s .12s,transform .3s .08s}

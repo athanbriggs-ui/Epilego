@@ -14,6 +14,10 @@ const mark = dark => `<svg viewBox="14 10 290 398" stroke-linejoin="round" aria-
 
 const coverMark = `<svg viewBox="14 10 290 398" stroke-linejoin="round"><path d="${E}" fill="#e3d9c9"/><clipPath id="slot"><path d="M14 13H304V408H14Z"/></clipPath><g clip-path="url(#slot)"><g class="drop"><path d="${FOLD}${RIBBON}" fill="#002960" stroke="#e3d9c9" stroke-width="6"/></g></g></svg>`;
 
+// Motion effects, one file each. Delete a name to turn that effect off.
+const MOTION = { every: ['press', 'bag'], home: ['light-words', 'scramble', 'magnetic'], product: ['magnifier', 'magnetic'] };
+const bagIcon = '<svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>';
+
 const img = (i, extra = 'loading="lazy"') => `<img src="${i.src}" width="${i.w}" height="${i.h}" alt="${i.alt}" ${extra}>`;
 const sizes = (p, inSet) => `<fieldset class="sizes"><legend${inSet ? '' : ' class="alone"'}>${inSet ? p.short : 'Size'}</legend>${p.sizes.map(s =>
   `<label><input type="radio" name="${p.id}" value="${s}"><span>${s}</span></label>`).join('')}<em class="need" hidden>Pick a size</em></fieldset>`;
@@ -29,7 +33,7 @@ const productSchema = (name, description, image, price, file) => (SITE_URL ? cru
 });
 const crumbs = (name) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#shop">MT 28:19 set</a></li><li aria-current="page">${name}</li></ol></nav>`;
 
-function page(file, { title, desc, body, head = '', bar = '', index = true, home = false, signup = true, popup = true }) {
+function page(file, { title, desc, body, head = '', bar = '', index = true, home = false, signup = true, popup = true, motion = [] }) {
   const to = h => home ? h : 'index.html' + h;
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -50,6 +54,7 @@ ${SITE_URL ? `<link rel="canonical" href="${SITE_URL}/${file === 'index.html' ? 
 <link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/motion.css">
 <script>try{if(sessionStorage.getItem("epilego-cover")){sessionStorage.removeItem("epilego-cover");document.documentElement.classList.add("arriving")}}catch{}</script>
 ${head}</head>
 <body${home ? ' class="home"' : ''}>
@@ -59,7 +64,7 @@ ${head}</head>
 <header class="top">
   <nav aria-label="Main"><a href="${to('#shop')}">Shop</a><a href="${to('#verse')}">The verse</a><a href="${to('#name')}">The name</a></nav>
   <a class="logo" href="${home ? '#top' : 'index.html'}" aria-label="Epilego, home">${mark()}<span>EPILEGO</span></a>
-  <button id="bag-open" type="button">Bag (<span id="bag-count">0</span>)</button>
+  <button id="bag-open" type="button">${bagIcon}Bag (<span id="bag-count">0</span>)</button>
 </header>
 <main id="main">
 ${body}
@@ -98,12 +103,13 @@ ${popup ? `<dialog id="founder" aria-labelledby="founder-title">
   <ul id="bag-items"></ul>
   <div id="bag-foot"><p class="total"><span>Total</span><span id="bag-total"></span></p><p id="bag-ship"></p>
     <p id="bag-min" hidden>Pre-orders are sets of two or three pieces. Add one more to pre-order. <a href="${to('#shop')}">See the pieces</a></p>
-    <button class="btn" type="button" disabled>Check out from January 2</button>
-    <p class="fine">Pre-orders open January 2. Your bag stays saved on this device until then.${signup ? ' <a id="bag-email" href="#signup">Email me when they open</a>' : ''}</p></div>
+    <button class="btn" type="button" aria-disabled="true" aria-describedby="bag-when">Check out from January 2</button>
+    <p class="fine" id="bag-when">Pre-orders open January 2. Your bag stays saved on this device until then.${signup ? ' <a id="bag-email" href="#signup">Email me when they open</a>' : ''}</p></div>
 </dialog>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
 <script src="js/transition.js"></script>
+${home ? `<script src="js/vendor/gsap.min.js"></script>\n<script src="js/vendor/ScrollTrigger.min.js"></script>\n` : ''}${[...MOTION.every, ...motion].map(m => `<script src="js/motion/${m}.js"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -116,7 +122,7 @@ const PIECES = `<ul class="pieces">${PRODUCTS.map((p, i) => `
     <li><a href="${p.page}"><span class="panel${i ? '' : ' two'}">${img(p[p.show])}${i ? '' : img(p.front)}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span><span class="blurb">${p.blurb}</span></a></li>`).join('')}
   </ul>`;
 page('index.html', {
-  home: true, title: 'Epilego | Clothes with meaning',
+  home: true, motion: MOTION.home, title: 'Epilego | Clothes with meaning',
   desc: 'The MT 28:19 set: a black cotton tee, hoodie and sweats built on one verse, with the scripture explained in every order.',
   head: schema({ '@type': 'Organization', name: 'Epilego', description: 'Clothes with meaning.', logo: abs('assets/touch-icon.png'), ...(SITE_URL && { url: SITE_URL }) }) + '\n',
   body: read('src/home.html').replace('{{PRINT}}', () => read('src/print.svg.html')).replace('{{PIECES}}', PIECES).replace('{{SET_SIZES}}', SET_SIZES),
@@ -135,6 +141,7 @@ const others = id => `<section class="more"><h2>The rest of the set</h2><ul clas
   `<li><a href="${p.page}"><span class="panel">${img(p[p.show])}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span></a></li>`).join('')}</ul></section>`;
 
 for (const p of PRODUCTS) page(p.page, {
+  motion: MOTION.product,
   title: `${p.name} | Epilego`, desc: `${p.blurb} ${p.fabric}, $${p.price}. Built on Matthew 28:19, with the verse explained in every order.`,
   head: productSchema(p.name, p.blurb, p[p.show].src, p.price, p.page) + '\n',
   body: `<section class="item">
@@ -158,6 +165,7 @@ ${others(p.id)}`,
 });
 
 page(SET.page, {
+  motion: ['magnetic'],
   title: 'Founding set | Epilego', desc: `The MT 28:19 tee, hoodie and sweats together for $${SET.price}. ${SET.count} sets in cotton, with the verse explained in every order.`,
   head: productSchema(SET.name, 'The MT 28:19 tee, hoodie and sweats together.', 'assets/share.jpg', SET.price, SET.page) + '\n',
   body: `<section class="item">

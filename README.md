@@ -14,6 +14,7 @@ The `.html` files in this folder are generated, so don't edit them directly. Cha
 | Colors, spacing and fonts | the `:root` block at the top of `css/site.css` |
 | Pictures | `assets/img/` |
 | Page-change animation | `js/transition.js` for timing, `#cover` in `css/site.css` for the look |
+| Motion effects | one file each in `js/motion/`, their looks in `css/motion.css`. Delete a name from `MOTION` in `build.js` to turn one off |
 
 Colors aim for 60% white and light grey, 30% matte black (the clothes count), 10% navy. Each page gets one navy band.
 
