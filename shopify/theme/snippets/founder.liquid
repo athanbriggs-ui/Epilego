@@ -2,7 +2,7 @@
   <button id="founder-close" type="button">Close</button>
   <div class="founder-text">
     <h2 id="founder-title" tabindex="-1">Get the founder code</h2>
-    <p id="founder-lede">Type your email and the ribbon brings the code down. Use it {% if settings.preorders_open %}at checkout{% else %}when pre-orders open {{ settings.open_date }}{% endif %}.</p>
+    <p id="founder-lede">Type your email and the ribbon brings the code down. It takes 10% off {% if settings.preorders_open %}your pre-order{% else %}when pre-orders open {{ settings.open_date }}{% endif %}, and it only works with your email.</p>
     {%- form 'customer', id: 'founder-form', novalidate: 'novalidate' -%}
       <input type="hidden" name="contact[tags]" value="newsletter,founder">
       <label for="founder-contact">Email</label>

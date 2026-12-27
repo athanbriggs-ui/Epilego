@@ -9,7 +9,7 @@ window.EPILEGO = {
   freeOver: {{ settings.free_shipping_over | times: 100 }},
   minPieces: {{ settings.min_pieces }},
   founderCode: {{ settings.founder_code | strip | json }},
-  founderNote: {% if settings.preorders_open %}'Use it at checkout.'{% else %}{{ 'Use it when pre-orders open ' | append: settings.open_date | append: '.' | json }}{% endif %},
+  founderNote: {% if settings.preorders_open %}'It’s tied to this email. Use the same one at checkout.'{% else %}{{ 'It’s tied to this email. Use the same one at checkout when pre-orders open ' | append: settings.open_date | append: '.' | json }}{% endif %},
   urls: { root: {{ routes.root_url | append: '/' | replace: '//', '/' | json }} },
   set: {% if set.id %}{ handle: {{ set.handle | json }}, price: {{ set.price }}, variants: {% render 'variants', product: set %} }{% else %}null{% endif %},
   pieces: [{% for handle in handles %}{% assign p = all_products[handle] %}{% if p.id %}{ handle: {{ p.handle | json }}, price: {{ p.price }} },{% endif %}{% endfor %}]

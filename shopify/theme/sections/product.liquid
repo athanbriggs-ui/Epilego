@@ -47,7 +47,7 @@
     {%- if parts.size > 1 -%}{{ parts | slice: 1, 9 | join: '<ul' | prepend: '<ul class="details"' }}{%- endif -%}
     <div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
-      <p>Pre-orders get a founder’s discount, plus a code that takes the same amount off later orders, for life.</p>
+      <p>The founder code takes 10% off your pre-order. After that you get a personal code for 10% off later orders, for life.</p>
       <p>If we don’t reach our {{ settings.goal }} goal, you’re refunded in full. <a href="{{ routes.root_url }}#preorder">How pre-orders work</a></p>
     </div>
     {%- if set.id and is_set == false and apart > set.price -%}<p><a href="{{ set.url }}">Get all three for {{ set.price | money_without_trailing_zeros }}</a>, {{ apart | minus: set.price | money_without_trailing_zeros }} less than buying them apart.</p>{%- endif -%}

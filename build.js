@@ -84,7 +84,7 @@ ${popup ? `<dialog id="founder" aria-labelledby="founder-title">
   <button id="founder-close" type="button">Close</button>
   <div class="founder-text">
     <h2 id="founder-title" tabindex="-1">Get the founder code</h2>
-    <p id="founder-lede">Type your email or phone number and the ribbon brings the code down. Use it when pre-orders open January 2.</p>
+    <p id="founder-lede">Type your email or phone number and the ribbon brings the code down. It takes 10% off when pre-orders open January 2, and it only works for you.</p>
     <form novalidate>
       <label for="founder-contact">Email or phone number</label>
       <input id="founder-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="founder-msg">
@@ -135,7 +135,7 @@ const when = '<p class="fine">Pre-orders run January 2 to 8. You can fill your b
 const buyBar = (name, price) => `<button class="bar" id="bar" type="button"><span>${name}, $${price}</span><strong>${name === SET.name ? 'Choose sizes' : 'Choose a size'}</strong></button>`;
 const terms = `<div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
-      <p>Pre-orders get a founder’s discount, plus a code that takes the same amount off later orders, for life.</p>
+      <p>The founder code takes 10% off your pre-order. After that you get a personal code for 10% off later orders, for life.</p>
       <p>If we don’t reach our $5,100 goal, you’re refunded in full. <a href="index.html#preorder">How pre-orders work</a></p>
     </div>`;
 const others = id => `<section class="more"><h2>The rest of the set</h2><ul class="row">${PRODUCTS.filter(p => p.id !== id).map(p =>
