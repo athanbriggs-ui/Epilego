@@ -21,10 +21,10 @@ const PRODUCTS = [
   {
     id: 'mt-2819-sweats', page: 'sweats.html', name: 'MT 28:19 Sweats', short: 'Sweats', price: 50, sizes: ['S', 'M', 'L'],
     blurb: 'Wide leg, with the reference, Matthew 28:19, down one side.',
-    details: ['The reference, Matthew 28:19, in blackletter down one leg', 'Side pockets and one back pocket', 'Wide leg with a gathered waist'],
+    details: ['The reference, Matthew 28:19, in blackletter down one leg', 'One back pocket with the brand name', 'Wide leg, elastic waist and drawstring'],
     show: 'front',
-    front: { src: 'assets/img/sweats-front.webp', w: 563, h: 694, alt: 'Black wide-leg sweatpants, front: Matthew 28:19 in white blackletter down one leg' },
-    back: { src: 'assets/img/sweats-back.webp', w: 591, h: 686, alt: 'Black wide-leg sweatpants, back: one pocket with small EPILEGO' },
+    front: { src: 'assets/img/sweats-front.webp', w: 587, h: 1084, alt: 'Black wide-leg sweatpants with a drawstring, front: Matthew 28:19 in white blackletter down one leg' },
+    back: { src: 'assets/img/sweats-back.webp', w: 593, h: 1085, alt: 'Black wide-leg sweatpants, back: one pocket with small EPILEGO' },
   },
 ];
 const SET = { id: 'mt-2819-founding-set', page: 'founding-set.html', name: 'Founding set', price: 140, count: 75 };
