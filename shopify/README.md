@@ -10,7 +10,7 @@ The files in `preorder/` are the earlier preview site, and the main folder is th
 
 1. **Products, Import**: upload `products.csv`. Do this while the preview site is still online, because Shopify copies the pictures from it.
 2. **Online Store, Themes, Add theme, Upload zip file**: upload `epilego-theme.zip`, then Customize to look around, then Publish.
-3. **Settings, Payments**: turn on payments. **Settings, Shipping and delivery**: add your rates, with free shipping over $60.
+3. **Settings, Payments**: turn on payments. **Settings, Shipping and delivery**: Standard is $8, and free from $60. Express is switched off for pre-orders. These rates live under Markets, United States.
 4. **Settings, Policies**: fill in refunds, privacy, terms and shipping. Links appear in the footer by themselves.
 5. **Discounts**: create the founder code, spelled exactly as in the theme (Customize, Theme settings, Founder code). Under Combinations, choose what it works with.
 6. Place a test order.

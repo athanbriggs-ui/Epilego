@@ -263,7 +263,7 @@
       form.hidden = true; done.hidden = false;
       code.textContent = FOUNDER_CODE;
       $('#founder-title').textContent = 'You have the founder code';
-      $('#founder-lede').textContent = 'It’s tied to the email you gave us. Use that email at checkout when pre-orders open January 2.';
+      $('#founder-lede').textContent = 'It’s tied to the email you gave us. Use that email at checkout when pre-orders open January 16.';
     };
     const send = async v => {
       if (!SIGNUP_URL) return 'Sign-ups aren’t connected in this preview, so your details weren’t saved.';

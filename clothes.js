@@ -51,7 +51,8 @@ window.clothes = async (ring, onturn, onlost) => {
   } catch { return null; }
 
   let items = [], at = 0, pos = 0, spinning = !still.matches, W, H, k, seen = false, raf = 0, last = 0, drag = null, dirty = true;
-  const n = list.length, faces = list.map((_, i) => i ? (i === 1 ? -.42 : .42) : 0), push = list.map(() => 0);
+  const n = list.length, // the tee turns its printed back to the reader first
+    rest = list.map(p => p.id === 'tee' ? Math.PI : 0), faces = list.map((_, i) => rest[i] + (i ? (i === 1 ? -.42 : .42) : 0)), push = list.map(() => 0);
   let goal = null; // the angle a Front or Back button asked for
   const front = () => ((at % n) + n) % n;
   const alone = () => W < 700; // on a phone only the front piece turns, to go easy on the battery
@@ -98,7 +99,7 @@ window.clothes = async (ring, onturn, onlost) => {
   addEventListener('close', () => go(), true);
   // which piece is under the pointer, the nearest one first
   const hit = (x, y) => [...items].reverse().find(o => { const m = 2.6 * H / (2.6 * H - o.z); return Math.abs(x - W / 2 - o.x * m) < Math.max(.3, Math.abs(Math.cos(faces[o.i]))) * o.p.w * o.s * m / 2 && Math.abs(H / 2 - y - o.y * m) < o.p.h * o.s * m / 2; })?.i;
-  const turn = d => { goal = null; at += d; if (d) { const i = front(); faces[i] = -.55 * d; push[i] = 0; } go(); };
+  const turn = d => { goal = null; at += d; if (d) { const i = front(); faces[i] = rest[i] - .55 * d; push[i] = 0; } go(); };
 
   cv.className = 'three'; cv.setAttribute('role', 'img'); ring.after(cv); ring.parentNode.classList.add('live');
   cv.addEventListener('pointerdown', e => { goal = null; drag = { x: e.clientX, x0: e.clientX, v: 0, t: e.timeStamp }; cv.setPointerCapture(e.pointerId); });

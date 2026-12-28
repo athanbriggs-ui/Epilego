@@ -17,7 +17,8 @@
   <div class="pics" tabindex="0" role="group" aria-label="Pictures">
   {%- if is_set -%}
     {%- for handle in handles -%}{%- assign p = all_products[handle] -%}
-      {%- if p.id -%}<figure class="panel">{% render 'photo', product: p, side: 'front', fallback: 'hoodie-front', alt: p.title, eager: forloop.first %}<figcaption><a href="{{ p.url }}">{{ p.title | remove: 'MT 28:19 ' }}</a></figcaption></figure>{%- endif -%}
+      {%- assign side = 'front' -%}{%- if handle == 'mt-2819-tee' -%}{%- assign side = 'back' -%}{%- endif -%}
+      {%- if p.id -%}<figure class="panel">{% render 'photo', product: p, side: side, fallback: 'hoodie-front', alt: p.title, eager: forloop.first %}<figcaption><a href="{{ p.url }}">{{ p.title | remove: 'MT 28:19 ' }}</a></figcaption>{%- if settings.mockups -%}<span class="mock">Mockup</span>{%- endif -%}</figure>{%- endif -%}
     {%- endfor -%}
   {%- else -%}
     {%- for image in product.images -%}
@@ -34,7 +35,7 @@
           assign label = 'Front'
         endif
       -%}
-      <figure class="panel">{{ image | image_url: width: 2000 | image_tag: loading: loading, widths: '400,700,1000,1500,2000', sizes: '(max-width: 860px) 90vw, 50vw' }}<figcaption>{{ label }}</figcaption></figure>
+      <figure class="panel">{{ image | image_url: width: 2000 | image_tag: loading: loading, widths: '400,700,1000,1500,2000', sizes: '(max-width: 860px) 90vw, 50vw' }}<figcaption>{{ label }}</figcaption>{%- if settings.mockups -%}<span class="mock">Mockup</span>{%- endif -%}</figure>
     {%- endfor -%}
   {%- endif -%}
   </div>
@@ -48,6 +49,7 @@
     {%- if parts.size > 1 -%}{{ parts | slice: 1, 9 | join: '<ul' | prepend: '<ul class="details"' }}{%- endif -%}
     <div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
+      <p>Shipping is free on every pre-order, within the United States.</p>
       <p>The founder code takes {{ settings.founder_percent }}% off your pre-order. Make a founder account by {{ settings.close_date }} and you keep your founder discount for life, plus double points once our rewards program starts.{% if pages.founders.id %} <a href="{{ pages.founders.url }}">How it works</a>{% endif %}</p>
       <p>If we don’t reach our {{ settings.goal }} goal, you’re refunded in full. <a href="{{ routes.root_url }}#preorder">How pre-orders work</a></p>
     </div>

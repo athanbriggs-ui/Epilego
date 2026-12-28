@@ -12,11 +12,11 @@ const PRODUCTS = [
   },
   {
     id: 'mt-2819-tee', page: 'tee.html', name: 'MT 28:19 Tee', short: 'Tee', fabric: 'Cotton', price: 35, sizes: ['S', 'M', 'L'],
-    blurb: 'A boxy tee with the full crown and verse print.',
-    details: ['Full crown and verse print on the front', 'Small EPILEGO between the shoulders', 'Boxy fit with dropped shoulders'],
-    show: 'front',
-    front: { src: 'assets/img/tee-front.webp', w: 786, h: 644, alt: 'Black boxy tee, front: gold crown above “Go therefore and make disciples of all the nations”' },
-    back: { src: 'assets/img/tee-back.webp', w: 739, h: 643, alt: 'Black boxy tee, back: small white EPILEGO between the shoulders' },
+    blurb: 'A boxy tee with the full crown and verse print across the back.',
+    details: ['Full crown and verse print on the back', 'Small EPILEGO between the shoulders', 'Boxy fit with dropped shoulders'],
+    show: 'back',
+    front: { src: 'assets/img/tee-front.webp', w: 786, h: 644, alt: 'Black boxy tee, front: plain, with no print' },
+    back: { src: 'assets/img/tee-back.webp', w: 739, h: 643, alt: 'Black boxy tee, back: small white EPILEGO between the shoulders, with a gold crown and “Go therefore and make disciples of all the nations” below' },
   },
   {
     id: 'mt-2819-sweats', page: 'sweats.html', name: 'MT 28:19 Sweats', short: 'Sweats', fabric: 'Terry cotton', price: 50, sizes: ['S', 'M', 'L'],

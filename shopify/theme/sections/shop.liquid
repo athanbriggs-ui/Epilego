@@ -13,8 +13,9 @@
   <div class="set">
     <div class="set-pic">
       {% render 'photo', product: all_products['mt-2819-hoodie'], side: 'front', fallback: 'hoodie-front', alt: 'Hoodie, front', sizes: '(max-width: 860px) 45vw, 28vw' %}
-      {% render 'photo', product: all_products['mt-2819-tee'], side: 'front', fallback: 'tee-front', alt: 'Tee, front', sizes: '(max-width: 860px) 45vw, 28vw' %}
+      {% render 'photo', product: all_products['mt-2819-tee'], side: 'back', fallback: 'tee-back', alt: 'Tee, back', sizes: '(max-width: 860px) 45vw, 28vw' %}
       {% render 'photo', product: all_products['mt-2819-sweats'], side: 'front', fallback: 'sweats-front', alt: 'Sweats, front', sizes: '(max-width: 860px) 45vw, 28vw' %}
+      {%- if settings.mockups -%}<span class="mock">Mockups</span>{%- endif -%}
     </div>
     <div class="set-info" id="set">
       <h3><a href="{{ set.url }}">{{ set.title }}</a></h3>

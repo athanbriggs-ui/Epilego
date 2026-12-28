@@ -28,7 +28,7 @@
           "type": "question",
           "settings": {
             "question": "When will it ship?",
-            "answer": "<p>We’ll post a ship date here before pre-orders open. If it ever changes, we’ll email you the new date and you can cancel for a full refund.</p>"
+            "answer": "<p>We’re confirming the dates with our manufacturer, and we’ll post a ship window here before pre-orders open. If it ever changes, we’ll email you the new date and you can cancel for a full refund.</p>"
           }
         },
         "q2": {
@@ -41,8 +41,8 @@
         "q3": {
           "type": "question",
           "settings": {
-            "question": "What does shipping cost?",
-            "answer": "<p>Orders over $60 ship free. The price for smaller orders, and where we ship, will be posted here before pre-orders open.</p>"
+            "question": "What does shipping cost, and where do you ship?",
+            "answer": "<p>Shipping is free on every pre-order. We ship within the United States.</p>"
           }
         },
         "q4": {

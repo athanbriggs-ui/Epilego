@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PIECES = {
     hoodie: { name: 'MT 28:19 Hoodie', price: 65, img: 'img/hoodie-back.webp' },
-    tee: { name: 'MT 28:19 Tee', price: 35, img: 'img/tee-front.webp' },
+    tee: { name: 'MT 28:19 Tee', price: 35, img: 'img/tee-back.webp' },
     sweats: { name: 'MT 28:19 Sweats', price: 50, img: 'img/sweats-front.webp' },
   };
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };

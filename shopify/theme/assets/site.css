@@ -327,3 +327,6 @@ html.arriving,html.covering{scroll-behavior:auto}
 .todo li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:var(--s1) var(--s4);padding-block:18px;border-top:1px solid var(--line)}
 .todo strong{color:var(--navy);font-size:1.1875rem}
 @media(max-width:860px){.todo li{grid-template-columns:minmax(0,1fr)}}
+
+.mock{position:absolute;right:var(--s4);bottom:var(--s3);font-size:.875rem;color:var(--stone)}.set-pic{position:relative}
+@media(max-width:860px){.mock{right:var(--s3);bottom:var(--s1)}}

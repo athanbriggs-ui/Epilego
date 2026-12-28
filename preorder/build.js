@@ -29,7 +29,7 @@ const abs = p => SITE_URL ? `${SITE_URL}/${p}` : p;
 const crumbSchema = (name, file) => schema({ '@type': 'BreadcrumbList', itemListElement: [['Home', ''], ['MT 28:19 set', '#shop'], [name, file]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: abs(u) })) });
 const productSchema = (name, description, image, price, file) => (SITE_URL ? crumbSchema(name, file) + '\n' : '') + schema({
   '@type': 'Product', name, description, image: abs(image), brand: { '@type': 'Brand', name: 'Epilego' }, material: 'Cotton', color: 'Black',
-  offers: { '@type': 'Offer', url: abs(file), availabilityStarts: '2027-01-02', price, priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
+  offers: { '@type': 'Offer', url: abs(file), availabilityStarts: '2027-01-16', price, priceCurrency: 'USD', availability: 'https://schema.org/PreOrder' },
 });
 const crumbs = (name) => `<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#shop">MT 28:19 set</a></li><li aria-current="page">${name}</li></ol></nav>`;
 
@@ -84,7 +84,7 @@ ${popup ? `<dialog id="founder" aria-labelledby="founder-title">
   <button id="founder-close" type="button">Close</button>
   <div class="founder-text">
     <h2 id="founder-title" tabindex="-1">Get the founder code</h2>
-    <p id="founder-lede">Type your email or phone number and the ribbon brings the code down. It takes 10% off when pre-orders open January 2, and it only works for you.</p>
+    <p id="founder-lede">Type your email or phone number and the ribbon brings the code down. It takes 10% off when pre-orders open January 16, and it only works for you.</p>
     <form novalidate>
       <label for="founder-contact">Email or phone number</label>
       <input id="founder-contact" name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="founder-msg">
@@ -103,8 +103,8 @@ ${popup ? `<dialog id="founder" aria-labelledby="founder-title">
   <ul id="bag-items"></ul>
   <div id="bag-foot"><p class="total"><span>Total</span><span id="bag-total"></span></p><p id="bag-ship"></p>
     <p id="bag-min" hidden>Pre-orders are sets of two or three pieces. Add one more to pre-order. <a href="${to('#shop')}">See the pieces</a></p>
-    <button class="btn" type="button" aria-disabled="true" aria-describedby="bag-when">Check out from January 2</button>
-    <p class="fine" id="bag-when">Pre-orders open January 2. Your bag stays saved on this device until then.${signup ? ' <a id="bag-email" href="#signup">Email me when they open</a>' : ''}</p></div>
+    <button class="btn" type="button" aria-disabled="true" aria-describedby="bag-when">Check out from January 16</button>
+    <p class="fine" id="bag-when">Pre-orders open January 16. Your bag stays saved on this device until then.${signup ? ' <a id="bag-email" href="#signup">Email me when they open</a>' : ''}</p></div>
 </dialog>
 <script src="js/products.js"></script>
 <script src="js/site.js"></script>
@@ -120,7 +120,7 @@ ${home ? `<script src="js/vendor/gsap.min.js"></script>\n<script src="js/vendor/
 
 /* ---------- home ---------- */
 const PIECES = `<ul class="pieces">${PRODUCTS.map((p, i) => `
-    <li><a href="${p.page}"><span class="panel${i ? '' : ' two'}">${img(p[p.show])}${i ? '' : img(p.front)}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span><span class="blurb">${p.blurb}</span></a></li>`).join('')}
+    <li><a href="${p.page}"><span class="panel${i ? '' : ' two'}">${img(p[p.show])}${i ? '' : img(p.front)}<span class="mock">Mockup</span></span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span><span class="blurb">${p.blurb}</span></a></li>`).join('')}
   </ul>`;
 page('index.html', {
   home: true, motion: MOTION.home, title: 'Epilego | Clothes with meaning',
@@ -131,15 +131,16 @@ page('index.html', {
 });
 
 /* ---------- products ---------- */
-const when = '<p class="fine">Pre-orders run January 2 to 8. You can fill your bag now. <a href="index.html#fit">Sizes and fit</a></p>';
+const when = '<p class="fine">Pre-orders run January 16 to 22. You can fill your bag now. <a href="index.html#fit">Sizes and fit</a></p>';
 const buyBar = (name, price) => `<button class="bar" id="bar" type="button"><span>${name}, $${price}</span><strong>${name === SET.name ? 'Choose sizes' : 'Choose a size'}</strong></button>`;
 const terms = `<div class="terms">
       <p>Every order comes with a one-page explanation of the verse, with room on the back for your testimony.</p>
+      <p>Shipping is free on every pre-order, within the United States.</p>
       <p>The founder code takes 10% off your pre-order. After that you get a personal code for 10% off later orders, for life.</p>
       <p>If we don’t reach our $5,100 goal, you’re refunded in full. <a href="index.html#preorder">How pre-orders work</a></p>
     </div>`;
 const others = id => `<section class="more"><h2>The rest of the set</h2><ul class="row">${PRODUCTS.filter(p => p.id !== id).map(p =>
-  `<li><a href="${p.page}"><span class="panel">${img(p[p.show])}</span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span></a></li>`).join('')}</ul></section>`;
+  `<li><a href="${p.page}"><span class="panel">${img(p[p.show])}<span class="mock">Mockup</span></span><span class="cap"><strong>${p.name}</strong><span>$${p.price}</span></span></a></li>`).join('')}</ul></section>`;
 
 for (const p of PRODUCTS) page(p.page, {
   motion: MOTION.product,
@@ -147,7 +148,7 @@ for (const p of PRODUCTS) page(p.page, {
   head: productSchema(p.name, p.blurb, p[p.show].src, p.price, p.page) + '\n',
   body: `<section class="item">
   ${crumbs(p.short)}
-  <div class="pics" tabindex="0" role="group" aria-label="Pictures">${[p.show, p.show === 'back' ? 'front' : 'back'].map((v, i) => `<figure class="panel">${img(p[v], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption>${v === 'front' ? 'Front' : 'Back'}</figcaption></figure>`).join('')}</div>
+  <div class="pics" tabindex="0" role="group" aria-label="Pictures">${[p.show, p.show === 'back' ? 'front' : 'back'].map((v, i) => `<figure class="panel">${img(p[v], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption>${v === 'front' ? 'Front' : 'Back'}</figcaption><span class="mock">Mockup</span></figure>`).join('')}</div>
   <div class="info">
     <h1>${p.name}</h1>
     <p class="price">$${p.price}</p>
@@ -171,7 +172,7 @@ page(SET.page, {
   head: productSchema(SET.name, 'The MT 28:19 tee, hoodie and sweats together.', 'assets/share.jpg', SET.price, SET.page) + '\n',
   body: `<section class="item">
   ${crumbs('Founding set')}
-  <div class="pics" tabindex="0" role="group" aria-label="Pictures">${PRODUCTS.map((p, i) => `<figure class="panel">${img(p[p.show], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption><a href="${p.page}">${p.short}</a></figcaption></figure>`).join('')}</div>
+  <div class="pics" tabindex="0" role="group" aria-label="Pictures">${PRODUCTS.map((p, i) => `<figure class="panel">${img(p[p.show], i ? 'loading="lazy"' : 'fetchpriority="high"')}<figcaption><a href="${p.page}">${p.short}</a></figcaption><span class="mock">Mockup</span></figure>`).join('')}</div>
   <div class="info">
     <h1>Founding set</h1>
     <p class="price">$${SET.price} <s><span class="sr">Bought apart: </span>$${apart}</s></p>
@@ -190,7 +191,7 @@ page(SET.page, {
 /* ---------- small pages ---------- */
 page('thank-you.html', {
   title: 'You’re on the list | Epilego', desc: 'You’ll get an email when Epilego pre-orders open.', index: false, signup: false, popup: false,
-  body: `<section class="plain"><h1>You’re on the list</h1><p class="lede">We’ll email you when pre-orders open on January 2. Until then, read the verse the whole set is built on.</p><a class="btn" href="index.html#verse">Read the verse</a></section>`,
+  body: `<section class="plain"><h1>You’re on the list</h1><p class="lede">We’ll email you when pre-orders open on January 16. Until then, read the verse the whole set is built on.</p><a class="btn" href="index.html#verse">Read the verse</a></section>`,
 });
 page('404.html', {
   title: 'Page not found | Epilego', desc: 'This page doesn’t exist.', index: false, popup: false,

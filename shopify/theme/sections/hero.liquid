@@ -9,7 +9,7 @@
     <a class="btn" href="#set">{{ section.settings.button }}</a>
   </div>
   {%- assign set = all_products['mt-2819-founding-set'] -%}
-  <p class="specs"><span>{{ settings.set_count }} Founding sets{% if set.id %}, {{ set.price | money_without_trailing_zeros }} each{% endif %}</span><span>Pre-orders {{ settings.open_date }} to {{ settings.close_date }}</span></p>
+  <p class="specs"><span>{{ settings.set_count }} Founding sets{% if set.id %}, {{ set.price | money_without_trailing_zeros }} each{% endif %}</span><span>Pre-orders {{ settings.open_date }} to {{ settings.close_date }}</span>{% if settings.mockups %}<span>Pictures are mockups</span>{% endif %}</p>
 </section>
 
 {% schema %}

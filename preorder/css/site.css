@@ -305,3 +305,6 @@ html.arriving,html.covering{scroll-behavior:auto}
 .tape li.on{opacity:1;transform:none;transition:opacity .25s .12s,transform .3s .08s}
 .links button{border:0;background:none;padding:10px 0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 @media(max-height:480px){.founder-text{padding-block:52px 16px}#founder{--step:26px}}
+
+.mock{position:absolute;right:var(--s4);bottom:var(--s3);font-size:.875rem;color:var(--stone)}.set-pic{position:relative}
+@media(max-width:860px){.mock{right:var(--s3);bottom:var(--s1)}}
