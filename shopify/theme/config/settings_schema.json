@@ -21,13 +21,13 @@
         "type": "text",
         "id": "open_date",
         "label": "Opens",
-        "default": "January 16"
+        "default": "January 30"
       },
       {
         "type": "text",
         "id": "close_date",
         "label": "Closes",
-        "default": "January 22"
+        "default": "February 6"
       },
       {
         "type": "text",
