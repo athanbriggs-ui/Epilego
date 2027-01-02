@@ -12,7 +12,7 @@
 <body>
 <main id="top">
 <header class="top"><nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="335 168 220 685" aria-hidden="true"><path fill="#141233" d="M355.73 183.8C355.73 176.28 361.8 170.2 369.33 170.2H374.4V769L355.73 792Z"/><path fill="#002960" d="M382.9 170.2H518.67C526.95 170.2 533.65 176.92 533.65 185.19V850.43L458.28 757.55L382.9 850.43Z"/></svg><span>EPILEGO</span></a><button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Bag (<span class="bag-count">0</span>)</button></header>
-<section class="piece" data-piece><div><div class="view" id="view"><span class="mock">Mockup</span><div id="solo"><div data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back"><img class="off" src="img/tee-front.webp" alt="Tee, front"></div></div></div><div class="sides"><button type="button" aria-pressed="true">Back</button><button type="button" aria-pressed="false">Front</button><button type="button" id="spin" hidden>Pause</button></div></div>
+<section class="piece" data-piece><div><div class="view" id="view"><span class="mock">Mockup</span><div id="solo"><div data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back"><img class="off" src="img/tee-front.webp" alt="Tee, front"></div></div></div><div class="sides"><button type="button" aria-pressed="true">Back</button><button type="button" aria-pressed="false">Front</button></div></div>
 <div><h1>Tee</h1><p class="price">$35</p><p>A boxy tee. Small EPILEGO on the chest, with the full crown and verse print across the back.</p><form class="buy" data-id="tee"></form><ul class="facts"><li>Full crown and verse print on the back</li><li>Small EPILEGO on the chest</li><li>Boxy fit with dropped shoulders</li><li>Cotton</li><li>Comes with a page explaining the passage, lined on the back for your testimony</li></ul></div></section>
 <section id="passage" class="on-dark"><blockquote>“Therefore go and make disciples of all nations…”<cite class="note-line">Matthew 28:19</cite></blockquote><dl><div><dt>Therefore</dt><dd>It points back to verse 18, where Jesus says all authority has been given to Him. That’s the crown.</dd></div><div><dt>Make disciples</dt><dd>This is the main command. A disciple is a learner who follows, and that takes time with someone.</dd></div><div><dt>All nations</dt><dd>Every people, with nobody left off the list. That includes the person who sits next to you.</dd></div></dl></section>
 <section id="others"><h2>Also in this drop</h2><p class="note-line">Pictures are mockups.</p><div><a href="hoodie.html"><img src="img/hoodie-back.webp" alt="">Hoodie, $65</a><a href="sweats.html"><img src="img/sweats-front.webp" alt="">Sweats, $50</a></div></section>
@@ -20,22 +20,12 @@
 <footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
 <script src="site.js"></script>
 <script src="ribbon.js"></script>
-<script src="clothes.js"></script>
 <script>
 {
-  // The piece in 3D, with Front, Back and Pause. Without 3D the buttons swap the pictures.
-  const pics = [...view.querySelectorAll('img')], sides = [...document.querySelectorAll('.sides button:not(#spin)')], faces = sides.map(b => b.textContent === 'Back' ? Math.PI : 0);
-  let three = null;
+  // Front and Back swap the pictures
+  const pics = [...view.querySelectorAll('img')], sides = [...document.querySelectorAll('.sides button')];
   const mark = i => sides.forEach((s, n) => s.setAttribute('aria-pressed', n === i));
-  const say = () => { spin.textContent = three.spinning ? 'Pause' : 'Spin'; };
-  sides.forEach((b, i) => b.addEventListener('click', () => { pics.forEach((p, n) => p.classList.toggle('off', n !== i)); mark(i); if (three) { three.look(faces[i]); say(); } }));
-  clothes(solo, () => {}, () => { three = null; spin.hidden = true; mark(pics.findIndex(p => !p.classList.contains('off'))); }).then(t => {
-    if (!t) return; three = window.three = t;
-    t.pose(0, faces[Math.max(0, pics.findIndex(p => !p.classList.contains('off')))]); t.label('3D tee. Drag to turn it around.');
-    if (t.spinning) mark(-1); spin.hidden = false; say();
-    spin.onclick = () => { t.spin(!t.spinning); mark(-1); say(); };
-    t.canvas.addEventListener('turned', () => mark(-1));
-  });
+  sides.forEach((b, i) => b.addEventListener('click', () => { pics.forEach((p, n) => p.classList.toggle('off', n !== i)); mark(i); }));
   ribbon(() => {
     const { W, w, pts, at, go, phone } = path(), v = at('#view'), q = at('#passage'), o = at('#others'), h = at('.piece h1'), [a, b] = [...document.querySelectorAll('#others img')].map(at);
     if (phone) { go(W + w * 1.5, v.t - w * 2); go(W * .8, v.t + w * .6); go(v.x, v.t + v.h * .45); go(W * .12, v.b - w * .8); }
