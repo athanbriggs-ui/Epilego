@@ -80,7 +80,7 @@ main>section>*,footer>*{position:relative;z-index:2}.hero>.word,.hero>.call,.her
 .deal h3{font-size:clamp(1.75rem,3vw,2.75rem);color:var(--navy)}.deal .buy{justify-self:end}#more{min-height:2lh}#spin{min-width:92px}@media(min-width:761px) and (max-width:1000px){#more{min-height:4lh}}
 .turn{display:flex;gap:10px}.turn button{min-height:52px;padding:0 22px;border:1.5px solid #8b8a88;border-radius:3px;background:var(--linen);font-weight:600}.turn button:hover{border-color:var(--navy);color:var(--navy)}
 
-#wall{padding-block:clamp(70px,9vw,140px)}
+#wall{padding-block:clamp(90px,13vw,240px) clamp(70px,9vw,140px)}
 #wall blockquote{font:italic clamp(3rem,11.5vw,11rem)/.92 var(--serif);letter-spacing:-.035em}
 #wall span{display:block}#wall span:nth-child(2){margin-left:14%}#wall span:nth-child(3){margin-left:5%;color:var(--navy)}
 #wall cite{display:block;font:400 1rem var(--sans);letter-spacing:0;margin:30px 0 0 5%}
