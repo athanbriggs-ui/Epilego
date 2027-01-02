@@ -22,8 +22,8 @@
 <section id="shop" data-piece>
   <h2>The first drop</h2><p class="intro">Every drop starts with one passage. This one is Matthew 28:19. The next will be a different passage, with its own pieces.</p>
   <div class="ring"><ul id="ring">
-    <li data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front" loading="lazy"></li><li data-piece="tee"><img src="img/tee-front.webp" alt="Tee, front" loading="lazy"></li><li data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
-  </ul></div>
+    <li data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front" loading="lazy"></li><li data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li><li data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
+  </ul><span class="mock">Mockups</span></div>
   <div class="deal"><div aria-live="polite"><h3 id="what">Hoodie, $65</h3><p id="more"></p><a class="more-link" id="see" href="hoodie.html">See the hoodie</a></div><div class="turn"><button type="button" id="prev">Previous</button><button type="button" id="spin" hidden>Pause</button><button type="button" id="next">Next</button></div>
   <div><form class="buy" data-id="hoodie"></form><form class="buy" data-id="tee" hidden></form><form class="buy" data-id="sweats" hidden></form></div></div>
 </section>
@@ -56,7 +56,7 @@
   addEventListener('resize', fit); document.fonts.ready.then(fit); name();
 
   // The clothes: one in front, the others behind it, each turning on the spot
-  const info = [['hoodie', 'Hoodie, $65', 'Small crown on the chest, full crown and verse across the back.'], ['tee', 'Tee, $35', 'Boxy, with the full crown and verse print. Small name between the shoulders.'], ['sweats', 'Sweats, $50', 'Wide leg, Matthew 28:19 down one side.']];
+  const info = [['hoodie', 'Hoodie, $65', 'Small crown on the chest, full crown and verse across the back.'], ['tee', 'Tee, $35', 'Boxy. Small name on the chest, full crown and verse across the back.'], ['sweats', 'Sweats, $50', 'Wide leg, Matthew 28:19 down one side.']];
   let at = 0, three = null;
   const pics = [...ring.children];
   const turn = d => {

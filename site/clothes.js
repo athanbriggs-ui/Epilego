@@ -51,7 +51,8 @@ window.clothes = async (ring, onturn, onlost) => {
   } catch { return null; }
 
   let items = [], at = 0, pos = 0, spinning = !still.matches, W, H, k, seen = false, raf = 0, last = 0, drag = null, dirty = true;
-  const n = list.length, faces = list.map((_, i) => i ? (i === 1 ? -.42 : .42) : 0), push = list.map(() => 0);
+  const n = list.length, // the tee turns its printed back to the reader first
+    rest = list.map(p => p.id === 'tee' ? Math.PI : 0), faces = list.map((_, i) => rest[i] + (i ? (i === 1 ? -.42 : .42) : 0)), push = list.map(() => 0);
   let goal = null; // the angle a Front or Back button asked for
   const front = () => ((at % n) + n) % n;
   const alone = () => W < 700; // on a phone only the front piece turns, to go easy on the battery
@@ -61,10 +62,11 @@ window.clothes = async (ring, onturn, onlost) => {
   };
   const draw = () => {
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const phone = W < 700, cam = 2.6 * H, big = n < 2 ? Math.min(H * .98, W * .9) : Math.min(H * .8, W * (phone ? .8 : .39)), rx = phone ? W * .82 : W * .4;
+    const phone = W < 700, cam = 2.6 * H, big = n < 2 ? Math.min(H * .98, W * .9) : Math.min(H * .8, W * (phone ? .8 : .39)), rx = phone ? W * .82 : W * .4,
+      floor = H * .035 - big * .44; // every hem in the carousel sits on this line
     items = list.map((p, i) => {
-      const t = (i - pos) * TAU / n, tall = p.id === 'sweats', s = tall ? Math.min(big / (p.h * .86), H * (n < 2 ? .88 : .8) / p.h) : big / (p.w * .97), z = (Math.cos(t) - 1) * H * .62;
-      return { p, i, x: Math.sin(t) * rx, y: H * (tall ? .012 : .035), z, s, back: Math.cos(t) };
+      const t = (i - pos) * TAU / n, tall = p.id === 'sweats', s = tall ? Math.min(big / (p.h * .86), H * (n < 2 ? .88 : .7) / p.h) : big / (p.w * .97), z = (Math.cos(t) - 1) * H * .62;
+      return { p, i, x: Math.sin(t) * rx, y: n < 2 ? H * (tall ? .012 : .035) : floor + p.h * s / 2 + (tall ? H * .03 : 0), z, s, back: Math.cos(t) };
     }).sort((a, b) => a.z - b.z);
     gl.disable(gl.DEPTH_TEST); gl.useProgram(shade.p); gl.uniform2f(shade.view, W, H);
     for (const o of items) {
@@ -98,7 +100,7 @@ window.clothes = async (ring, onturn, onlost) => {
   addEventListener('close', () => go(), true);
   // which piece is under the pointer, the nearest one first
   const hit = (x, y) => [...items].reverse().find(o => { const m = 2.6 * H / (2.6 * H - o.z); return Math.abs(x - W / 2 - o.x * m) < Math.max(.3, Math.abs(Math.cos(faces[o.i]))) * o.p.w * o.s * m / 2 && Math.abs(H / 2 - y - o.y * m) < o.p.h * o.s * m / 2; })?.i;
-  const turn = d => { goal = null; at += d; if (d) { const i = front(); faces[i] = -.55 * d; push[i] = 0; } go(); };
+  const turn = d => { goal = null; at += d; if (d) { const i = front(); faces[i] = rest[i] - .55 * d; push[i] = 0; } go(); };
 
   cv.className = 'three'; cv.setAttribute('role', 'img'); ring.after(cv); ring.parentNode.classList.add('live');
   cv.addEventListener('pointerdown', e => { goal = null; drag = { x: e.clientX, x0: e.clientX, v: 0, t: e.timeStamp }; cv.setPointerCapture(e.pointerId); });

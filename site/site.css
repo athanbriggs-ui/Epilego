@@ -115,12 +115,13 @@ main>.top{position:relative;z-index:4}main>section>*{min-width:0}
 .pieces{background:var(--linen);padding-block:clamp(60px,8vw,120px)}
 .stop{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,6vw,110px);align-items:center}.stop+.stop{margin-top:clamp(70px,9vw,150px)}.stop:nth-child(even){grid-template-columns:1fr 1.3fr}.stop:nth-child(even)>a{order:2}
 .stop img{width:100%;max-height:min(84svh,800px);object-fit:contain;filter:drop-shadow(20px 32px 24px rgb(40 30 18/.34))}
+.stop img[src*=sweats]{max-height:min(68svh,640px)}
 .stop h2{font-size:clamp(3rem,8vw,8rem);letter-spacing:-.045em;line-height:.85;color:var(--navy)}.stop h2 a{text-decoration:none}
 .stop .price,.piece .price{font-size:1.5rem;font-weight:600;margin-block:16px 8px}.stop .buy{margin-block:22px 8px;max-width:330px}
 #soon{padding-block:clamp(80px,11vw,170px);max-width:none}#soon h2{font-size:clamp(2.5rem,7vw,6.5rem);letter-spacing:-.04em;color:var(--navy)}#soon p{margin-top:18px;max-width:44ch;font-size:1.25rem}
 /* One piece */
 .piece{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,5vw,90px);align-items:center;padding-block:clamp(16px,2vw,30px) clamp(60px,8vw,120px)}
-.view{position:relative;display:grid;--tall:.94;height:min(70svh,760px,calc(50vw*var(--tall) + 60px))}.view:has([data-piece=sweats]){--tall:1.5}.view img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(20px 32px 26px rgb(40 30 18/.36));transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.view{position:relative;display:grid;--tall:.94;height:min(70svh,760px,calc(50vw*var(--tall) + 60px))}.view:has([data-piece=sweats]){--tall:1.5;height:min(64svh,680px,calc(50vw*var(--tall) + 60px))}@media(min-width:761px){.piece{align-items:start}}.view img{grid-area:1/1;width:100%;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(20px 32px 26px rgb(40 30 18/.36));transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
 .view img.off{opacity:0;transform:scale(.94) rotate(-2deg)}
 #solo,#solo>div{display:grid;grid:100%/100%;grid-area:1/1;min-width:0;min-height:0}.view{grid:100%/100%}.view .three{position:absolute;inset:0}.view.live img{opacity:0}
 .sides{display:flex;gap:10px;justify-content:center;margin-top:18px}.sides button{min-width:92px;min-height:48px;padding:0 24px;border:1.5px solid #8b8a88;border-radius:3px;background:var(--wall,#ededee);font-weight:600}.sides [aria-pressed=true]{background:var(--black);border-color:var(--black);color:#fff}
@@ -143,5 +144,6 @@ main>.top{position:relative;z-index:4}main>section>*{min-width:0}
 /* Checkout */
 .pay{max-width:760px;padding-block:clamp(30px,4vw,60px) clamp(90px,10vw,160px)}.pay h1{font-size:clamp(2.75rem,7vw,6rem);letter-spacing:-.045em;color:var(--navy)}
 #order{margin-block:34px}#order li{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding-block:16px;border-bottom:1px solid #c4c2be}#order img{width:96px;height:96px;object-fit:contain}#order .total{grid-template-columns:1fr auto;font-weight:700;font-size:1.5rem;border:0}#order .none{display:block}[hidden]{display:none!important}
-@media(max-width:760px){.stop,.stop:nth-child(even),.piece,.verses article,.story,#passage dl{grid-template-columns:minmax(0,1fr)}.stop:nth-child(even)>a{order:0}.view{height:min(66svh,calc(88vw*var(--tall) + 20px))}.view:has([data-piece=sweats]){--tall:1.2}.piece{gap:30px}.story{gap:80px}#soon{padding-bottom:110px}.paper{rotate:none}.open .lede{padding-inline:0}}
+@media(max-width:760px){.stop,.stop:nth-child(even),.piece,.verses article,.story,#passage dl{grid-template-columns:minmax(0,1fr)}.stop:nth-child(even)>a{order:0}.view{height:min(66svh,calc(88vw*var(--tall) + 20px))}.view:has([data-piece=sweats]){--tall:1.04;height:min(58svh,calc(88vw*var(--tall) + 20px))}.stop img[src*=sweats]{max-height:min(58svh,460px)}.piece{gap:30px}.story{gap:80px}#soon{padding-bottom:110px}.paper{rotate:none}.open .lede{padding-inline:0}}
 @media print{body>*:not(main),header,.story>div:first-child,.acts,.cloth{display:none!important}.paper{rotate:none;box-shadow:none;padding:0}.story{display:block;padding:0}body{background:#fff}}
+.mock{position:absolute;right:0;bottom:0;z-index:2;font-size:.9375rem;font-weight:400;color:#55534f}.stop .mock{position:static;display:inline-block;width:100%;text-align:right}.ring .mock{right:auto;left:var(--gut)}
