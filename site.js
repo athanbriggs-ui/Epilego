@@ -58,7 +58,7 @@
   draw();
 
   const fly = (f, done) => {
-    const pic = f.closest('[data-piece]')?.querySelector('img'), b = basket()?.getBoundingClientRect();
+    const pic = f.closest('[data-piece]')?.querySelector('.front img, #solo img:not(.off), img'), b = basket()?.getBoundingClientRect();
     if (still.matches || !pic || !b) return done();
     const r = pic.getBoundingClientRect(), g = pic.cloneNode();
     g.className = 'fly'; g.removeAttribute('id'); g.alt = '';

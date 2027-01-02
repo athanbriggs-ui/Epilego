@@ -22,9 +22,9 @@
 <section id="shop" data-piece>
   <h2>The first drop</h2><p class="intro">Every drop starts with one passage. This one is Matthew 28:19. The next will be a different passage, with its own pieces.</p>
   <div class="ring"><ul id="ring">
-    <li data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front" loading="lazy"></li><li data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li><li data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
+    <li class="front" data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front" loading="lazy"></li><li class="right" data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li><li class="left" data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
   </ul><span class="mock">Mockups</span></div>
-  <div class="deal"><div aria-live="polite"><h3 id="what">Hoodie, $65</h3><p id="more"></p><a class="more-link" id="see" href="hoodie.html">See the hoodie</a></div><div class="turn"><button type="button" id="prev">Previous</button><button type="button" id="spin" hidden>Pause</button><button type="button" id="next">Next</button></div>
+  <div class="deal"><div aria-live="polite"><h3 id="what">Hoodie, $65</h3><p id="more"></p><a class="more-link" id="see" href="hoodie.html">See the hoodie</a></div><div class="turn"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
   <div><form class="buy" data-id="hoodie"></form><form class="buy" data-id="tee" hidden></form><form class="buy" data-id="sweats" hidden></form></div></div>
 </section>
 <section id="pack"><div><h2>There’s a page for your story</h2><p class="l">Every order comes with one page that explains the passage behind it. The back is lined, so you can write your testimony.</p><p class="l">Talking about your faith can feel awkward. It’s easier when you’ve already written it down.</p><p class="l"><a class="btn" href="story.html">Write yours</a></p></div><div data-in><div class="sheets">
@@ -34,7 +34,6 @@
 <footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
 <script src="site.js"></script>
 <script src="ribbon.js"></script>
-<script src="clothes.js"></script>
 <script>
 {
   // The visitor's name, set as large as it will fit
@@ -55,23 +54,18 @@
   ask.addEventListener('submit', e => { e.preventDefault(); who.blur(); });
   addEventListener('resize', fit); document.fonts.ready.then(fit); name();
 
-  // The clothes: one in front, the others behind it, each turning on the spot
+  // The clothes: one in front, the others beside it
   const info = [['hoodie', 'Hoodie, $65', 'Small crown on the chest, full crown and verse across the back.'], ['tee', 'Tee, $35', 'Boxy. Small name on the chest, full crown and verse across the back.'], ['sweats', 'Sweats, $50', 'Wide leg, Matthew 28:19 down one side.']];
-  let at = 0, three = null;
+  let at = 0;
   const pics = [...ring.children];
   const turn = d => {
     at += d; const i = ((at % 3) + 3) % 3;
     what.textContent = info[i][1]; more.textContent = info[i][2]; see.href = info[i][0] + '.html'; see.textContent = 'See the ' + info[i][0];
     document.querySelectorAll('#shop .buy').forEach(f => { f.hidden = f.dataset.id !== info[i][0]; });
-    three?.turn(d); three?.label('3D ' + info[i][0] + '. Drag to turn it around.');
-    ring.prepend(pics[i]); // without 3D only this one shows, and it's the one that flies to the bag
+    pics.forEach((p, n) => { p.className = ['front', 'right', 'left'][(n - i + 3) % 3]; });
   };
-  const say = () => { spin.textContent = three.spinning ? 'Pause' : 'Spin'; };
   prev.onclick = () => turn(-1); next.onclick = () => turn(1); turn(0);
-  new IntersectionObserver((e, o) => {
-    if (!e[0].isIntersecting) return; o.disconnect();
-    clothes(ring, turn, () => { three = window.three = null; spin.hidden = true; }).then(t => { if (!t) return; three = window.three = t; t.turn(at); turn(0); spin.hidden = false; say(); spin.onclick = () => { t.spin(!t.spinning); say(); }; });
-  }, { rootMargin: '900px' }).observe(ring);
+  pics.forEach((p, n) => p.firstElementChild.addEventListener('click', () => turn(n - ((at % 3) + 3) % 3)));
 
 
   // The ribbon's route. Each point is x, y, depth (above 0 is in front of the content) and how tightly it winds.
@@ -95,7 +89,7 @@
       go(W * .12, R.t + R.h * .25, -50); go(W * .3, R.t + R.h * .6, -50); go(W * .8, R.t + R.h * .8, -50); go(W * .98, R.b + w * .6); go(W * .9, R.b + w * 3); go(W * .8, shop.b - w * 2); go(W * .45, shop.b - w * .1); go(-w * .2, pack.t + w * .7); go(-w, pack.t + w * 3); go(-w, one.t - w * 1.5); go(-w * .4, one.t + one.h * .2); go(W * .5, one.t + one.h * .5); go(W + w * .7, one.t + one.h * .6, 30); go(W + w * .7, one.b - w * 1.6, 60);
       go(two.r - w * .75, two.t - w * .1, 50); go(two.r - w * .85, two.t + two.h * .4, 60); go(two.r - w * .7, two.b + w * .3, 60);
     } else {
-      go(W * .05, N.b + w * 1.45, 0); go(W * .11, N.b + w * 2.35); go(W * .3, wall.t + w * .15); go(W * .6, wall.t + w * .5);
+      go(N.l - w * .1, N.b + w * .85, 60); go(W * .1, N.b + w * 2.2, 30); go(W * .3, wall.t + w * .15); go(W * .6, wall.t + w * .5);
       // one loop beside the verse
       const c = W * .87, d = k0, k = Math.min(W * .085, wall.h * .26); go(c + k * .95, d - k * .2, -70); go(c + k * .1, d + k * 1.15, -70); go(c - k, d + k * .1, -60); go(c - k * .1, d - k, -40); go(c + k, d + k * .5, -20); go(c + k * .3, d + k * 2, -20);
       go(W * .62, wall.b - w * .6); go(W * .36, about.t - w * .1); go(pic.x, pic.t + pic.h * .4); go(pic.x, pic.b - pic.h * .2); go(W * .2, about.b + w * .5); go(W * .06, shop.t + w * 2.2);
